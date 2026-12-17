@@ -1,0 +1,18 @@
+[
+  {
+    "id": "0bf0002a4f",
+    "content": "Single joint, 2.5 kg at 400 mm plus a 0.6 kg link (CoM at 200 mm): static torque 10.98 N·m, 22.1 N·m with SF 1.8 + dynamics. The catalogue picked NEMA34 118 mm + 10:1 planetary (36 N·m, 4.1 kg). The StepperOnline 23HS22-2804S-HG20 (NEMA23, 20:1, 75% eff.) gives only about 15.5 N·m, and its gearbox allows 20 N·m max, so it is too small for about 22 N·m. robot_arm_sizing found no servo or bldc_actuator in its catalogue for about 22 N·m. The web_search result in code_execution is a JSON string: json.loads it.",
+    "category": "lesson",
+    "tags": [
+      "robot arm",
+      "joint torque",
+      "stepper",
+      "nema23",
+      "nema34",
+      "tool quirk"
+    ],
+    "importance": 3,
+    "created": "2026-12-16 14:48",
+    "uses": 0
+  }
+]

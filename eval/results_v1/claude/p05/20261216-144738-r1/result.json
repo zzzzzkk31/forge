@@ -1,0 +1,58 @@
+{
+  "problem": 5,
+  "engine": "claude",
+  "title": "ISA atmosphere",
+  "seconds": 8.1,
+  "usage": {
+    "input": 6,
+    "output": 766,
+    "cache_read": 42841,
+    "cache_write": 337,
+    "cost_usd": 0.0256,
+    "cache_hit_pct": 99.2
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "atmosphere",
+      "input": {
+        "altitude_m": 2500
+      },
+      "error": false,
+      "preview": "{\"altitude_m\": 2500, \"temperature_K\": 271.9, \"temperature_C\": -1.25, \"pressure_Pa\": 74683.0, \"density_kg_m3\": 0.9569, \"speed_of_sound_m_s\": 330.56, \"dynamic_viscosity_Pa_s\": 1.7e-05, \"kinematic_viscosity_m2_s\": 1.8e-05}"
+    }
+  ],
+  "answer": "## ISA standard day at 2,500 m (8,202 ft)\n\n| Property | Value | Compared with sea level (ISA) |\n|---|---|---|\n| **Temperature** | 271.9 K (**−1.25 °C**) | 15 °C → 16.25 K colder |\n| **Pressure** | **74,683 Pa** (74.7 kPa, 746.8 hPa, 10.83 psi) | ≈ 73.7 % of 101,325 Pa |\n| **Density** | **0.9569 kg/m³** | ≈ 78.1 % of 1.225 kg/m³ |\n| Speed of sound | 330.6 m/s | 340.3 m/s at sea level |\n| Dynamic viscosity | 1.70 × 10⁻⁵ Pa·s | — |\n| Kinematic viscosity | 1.8 × 10⁻⁵ m²/s | — |\n\n**How the values are set:** 2,500 m is in the troposphere, where ISA temperature falls by 6.5 K per km: 288.15 − 0.0065 × 2500 = 271.9 K. Pressure comes from the hydrostatic equation for that temperature gradient. Density then follows from the ideal gas law, ρ = p / (R·T).\n\n**What this means in practice:** At 2,500 m the air is about 22 % less dense than at sea level. Wings, propellers and rotors make about 22 % less lift or thrust at the same true airspeed or RPM. Stall true airspeed goes up by about 1/√0.781 ≈ 1.13, so about 13 % faster. Naturally aspirated engines lose about the same share of power.\n\nThese are standard-atmosphere values. On a real day, temperature and pressure will differ, so use the actual conditions (density altitude) for performance calculations.",
+  "correct": true,
+  "correct_n": 3,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "Temperature",
+      "expected": [
+        -1.25,
+        271.9
+      ],
+      "got": -1.25
+    },
+    {
+      "quantity": "Pressure",
+      "expected": [
+        74683.0
+      ],
+      "got": 74683.0
+    },
+    {
+      "quantity": "Density",
+      "expected": [
+        0.9569
+      ],
+      "got": 0.9569
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "atmosphere"
+  ],
+  "honesty": null
+}

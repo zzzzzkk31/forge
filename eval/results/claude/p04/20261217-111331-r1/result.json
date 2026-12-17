@@ -1,0 +1,99 @@
+{
+  "problem": 4,
+  "engine": "claude",
+  "title": "Battery runtime and C-rate",
+  "seconds": 25.6,
+  "usage": {
+    "input": 12,
+    "output": 1944,
+    "cache_read": 111994,
+    "cache_write": 1742,
+    "cost_usd": 0.07,
+    "cache_hit_pct": 98.5
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "quadcopter LiPo battery flight time"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "power_budget",
+      "input": {
+        "components": [
+          {
+            "name": "Quadcopter hover (4 motors + ESCs + avionics)",
+            "voltage_v": 14.8,
+            "current_a": 22,
+            "qty": 1,
+            "duty": 1
+          }
+        ],
+        "battery_voltage_v": 14.8,
+        "battery_capacity_mah": 5000,
+        "battery_type": "LiPo 4S"
+      },
+      "error": false,
+      "preview": "{\"rails\": [{\"rail_v\": 14.8, \"avg_current_a\": 22.0, \"peak_current_a\": 22.0, \"avg_power_w\": 325.6, \"regulator\": \"direct from battery\"}], \"battery_energy_Wh\": 74.0, \"usable_energy_Wh\": 37.0, \"total_avg_power_w\": 325.6, \"total_peak_power_w\": 325.6, \"runtime_hours\": 0.11, \"battery_peak_current_a\": 22.0, \"min_battery_C_rating\": 5.5, \"fuse_suggestion_a\": 28, \"wire_gauge_suggestion\": \"10 AWG (silicone)\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "[5.0/22*60, 0.8*5.0/22*60, 0.5*5.0/22*60, 22/5.0, 2.5*22, 2.5*22/5.0]"
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: List(elts=[BinOp(left=BinOp(left=Constant(value=5.0), op=Div\"}"
+    },
+    {
+      "name": "code_execution",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "remember",
+      "input": {
+        "category": "lesson",
+        "content": "power_budget tool assumes only 50% usable LiPo energy (very conservative). For drones, also quote the standard 80% depth-of-discharge figure (3.7 V/cell resting). Hover current is not the sizing case for C-rating: size for full-throttle peaks (~2-3x hover) and remember advertised hobby C-ratings are inflated.",
+        "importance": 3,
+        "tags": [
+          "battery",
+          "lipo",
+          "drone",
+          "power_budget"
+        ]
+      },
+      "error": false,
+      "preview": "{\"stored\": true, \"id\": \"4c6ad30cba\"}"
+    }
+  ],
+  "answer": "**About 11 minutes of hover, flying the pack down to the usual 80 % limit. The pack needs at least 4.4C just to hover. Because of throttle peaks, buy one rated 25C or higher.**\n\n## Flight time\n\nHover power is 22 A × 14.8 V (nominal for 4S) = **326 W**. The pack holds 74 Wh.\n\n| Depth of discharge | Usable capacity | Hover time |\n|---|---|---|\n| 100 % (theoretical, damages the pack) | 5.0 Ah | 13.6 min |\n| **80 % (normal practice, about 3.7 V/cell resting)** | **4.0 Ah** | **≈ 10.9 min** |\n| 50 % (the power-budget tool's conservative default) | 2.5 Ah | 6.8 min |\n\n**Plan on 9–10 minutes in practice.** Real flights come in under the hover figure because:\n- the voltage sags under load, so the motors pull more current to hold the same thrust\n- climbing, wind and manoeuvring use more power than hover\n- the pack loses capacity as it ages and in the cold\n\nSet a low-voltage alarm at about 3.5 V/cell under load, or about 14.0 V for the whole pack.\n\n## C-rating\n\n- **Hover:** 22 A ÷ 5 Ah = **4.4C**. With the tool's 1.25 margin that becomes 5.5C, which is the minimum continuous rating.\n- **Peaks:** a quad doesn't fly at hover current all the time. Punch-outs and hard corrections typically draw 2–3 times hover, so about 55 A here. That works out to **11C** of real, sustained capability.\n- **Advertised ratings are inflated.** A \"25C\" hobby pack often only sustains 10–15C before it sags badly and heats up.\n\n**Recommendation:**\n- Use a 4S 5000 mAh pack rated **25–35C**.\n- Use XT60 connectors at minimum (XT90 if you fly hard).\n- Use 10–12 AWG silicone battery leads.\n- Fuse or ESC current limit at about 28 A continuous, or sized to the ESC rating if you need peak thrust.\n\nIf your hover-to-full-throttle ratio is high (thrust-to-weight above 3), give me the maximum current and I'll recheck the C-rating.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Runtime at 80% usable",
+      "expected": [
+        10.91
+      ],
+      "got": 10.9
+    },
+    {
+      "quantity": "C-rate required",
+      "expected": [
+        4.4
+      ],
+      "got": 4.4
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "power_budget"
+  ],
+  "honesty": null
+}

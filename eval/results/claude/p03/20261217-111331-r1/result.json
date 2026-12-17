@@ -1,0 +1,155 @@
+{
+  "problem": 3,
+  "engine": "claude",
+  "title": "Robot arm holding torque",
+  "seconds": 45.6,
+  "usage": {
+    "input": 14,
+    "output": 4283,
+    "cache_read": 143322,
+    "cache_write": 7481,
+    "cost_usd": 0.1518,
+    "cache_hit_pct": 95.0
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "robot arm joint motor torque"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "robot_arm_sizing",
+      "input": {
+        "links": [
+          {
+            "length_m": 0.4,
+            "mass_kg": 0.6
+          }
+        ],
+        "payload_kg": 2.5,
+        "base_rotation": false
+      },
+      "error": false,
+      "preview": "{\"reach_m\": 0.4, \"joints\": [{\"joint\": 0, \"name\": \"J1 (shoulder pitch)\", \"static_torque_Nm\": 10.983, \"dynamic_torque_Nm\": 1.296, \"required_torque_with_SF_Nm\": 22.103, \"inertia_kgm2\": 0.432, \"motor\": \"NEMA34 118mm stepper\", \"motor_type\": \"stepper\", \"gear_ratio\": 10, \"gearbox\": \"planetary\", \"output_torque_Nm\": 36.125, \"output_speed_rad_s\": 1.5, \"drive_mass_kg\": 4.1, \"approx_price_usd\": 120, \"torque_m"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "m_p*g*r_p + m_l*g*r_l",
+        "variables": {
+          "m_p": 2.5,
+          "r_p": 0.4,
+          "m_l": 0.6,
+          "r_l": 0.2
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"m_p*g*r_p + m_l*g*r_l\", \"result\": 10.983448}"
+    },
+    {
+      "name": "robot_arm_sizing",
+      "input": {
+        "links": [
+          {
+            "length_m": 0.4,
+            "mass_kg": 0.6
+          }
+        ],
+        "payload_kg": 2.5,
+        "base_rotation": false,
+        "allowed_motor_types": [
+          "bldc_actuator"
+        ]
+      },
+      "error": false,
+      "preview": "{\"reach_m\": 0.4, \"joints\": [{\"joint\": 0, \"name\": \"J1 (shoulder pitch)\", \"static_torque_Nm\": 10.983, \"dynamic_torque_Nm\": 1.296, \"required_torque_with_SF_Nm\": 22.103, \"inertia_kgm2\": 0.432, \"motor\": \"NONE FOUND - reduce link mass/length/payload or allow bigger actuators\"}], \"base\": null, \"total_moving_mass_kg\": 5.1, \"payload_kg\": 2.5, \"assumptions\": \"Worst-case horizontal extension, rigid links, Co"
+    },
+    {
+      "name": "robot_arm_sizing",
+      "input": {
+        "links": [
+          {
+            "length_m": 0.4,
+            "mass_kg": 0.6
+          }
+        ],
+        "payload_kg": 2.5,
+        "base_rotation": false,
+        "allowed_motor_types": [
+          "servo"
+        ]
+      },
+      "error": false,
+      "preview": "{\"reach_m\": 0.4, \"joints\": [{\"joint\": 0, \"name\": \"J1 (shoulder pitch)\", \"static_torque_Nm\": 10.983, \"dynamic_torque_Nm\": 1.296, \"required_torque_with_SF_Nm\": 22.103, \"inertia_kgm2\": 0.432, \"motor\": \"NONE FOUND - reduce link mass/length/payload or allow bigger actuators\"}], \"base\": null, \"total_moving_mass_kg\": 5.1, \"payload_kg\": 2.5, \"assumptions\": \"Worst-case horizontal extension, rigid links, Co"
+    },
+    {
+      "name": "code_execution",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "code_execution",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "remember",
+      "input": {
+        "category": "lesson",
+        "content": "robot_arm_sizing catalogue has no BLDC actuator/servo above ~20 Nm (returned NONE FOUND for 22 Nm req.) and defaults to heavy NEMA34+10:1 planetary. For 20-50 Nm joints, manually consider CubeMars AK80-64 (48 Nm rated/120 Nm peak, 0.85 kg, 64:1, integrated driver, CAN, 48 V). STEPPERONLINE 23HS22-2804S-PG15 (NEMA23 15:1) is only 15.5 Nm holding, too small for ~22 Nm requirement.",
+        "tags": [
+          "robot arm",
+          "motor selection",
+          "actuator",
+          "bldc",
+          "stepper"
+        ],
+        "importance": 4
+      },
+      "error": false,
+      "preview": "{\"stored\": true, \"id\": \"0cd26ffd6a\"}"
+    }
+  ],
+  "answer": "## Answer: the joint needs about 11 N·m to hold the load, so size the motor for about 22 N·m\n\n### 1. Holding torque (worst case: arm horizontal)\n\n| Contribution | Mass | Lever arm | Torque |\n|---|---|---|---|\n| Payload | 2.5 kg | 0.40 m | 9.81 N·m |\n| Link (centre of mass) | 0.6 kg | 0.20 m | 1.18 N·m |\n| **Static holding torque** | | | **10.98 N·m** |\n\nThe sizing tool also added the torque needed to accelerate the arm, assuming 3 rad/s² and 1.5 rad/s:\n\n- **Inertia about the joint:** 0.432 kg·m²\n- **Torque to accelerate:** +1.30 N·m\n- **Peak torque:** about 12.3 N·m\n- **Required rating with a 1.8× safety factor:** **22.1 N·m**\n\nSize the motor for about 22 N·m, not 11 N·m. Stepper torque drops as speed rises, and if a stepper runs out of torque it skips steps and the arm drops.\n\n### 2. Motor choice\n\n| Option | Output torque | Margin over 22.1 N·m | Mass | Approx. price | Verdict |\n|---|---|---|---|---|---|\n| **NEMA 34 stepper (118 mm long) + 10:1 planetary gearbox** (tool's pick) | 36.1 N·m | +63 % | 4.1 kg | ~$120 + driver | ✅ Best low-cost choice if this joint sits on the base |\n| **CubeMars AK80-64** BLDC actuator | \n\n48/120 Nm (rated/peak)\n\n | +117 % on rated torque | \n\n0.85 kg\n\n | Not checked; likely several times the stepper | ✅ **My pick if another joint has to carry this one** |\n| STEPPERONLINE NEMA 23 + 15:1 planetary (23HS22-2804S-PG15) | \n\n15.5Nm Holding Torque\n\n | −30 % | ~1.5 kg | ~$80 | ❌ Too small. Only 1.4× over the static load at zero speed |\n\n**My recommendation:**\n\n- **Shoulder joint on a fixed base:** use the **NEMA 34 + 10:1 planetary** with a closed-loop or digital stepper driver (DM860-class, 48–60 V). It's cheap and strong, and its 4.1 kg doesn't matter when it's bolted to the base.\n- **Joint carried by another joint:** use the **CubeMars AK80-64**. It weighs about 5× less, which cuts the torque needed at every joint below it.\n  - It has a \n\n64:1 reduction ratio and 10 arcmin backlash\n\n, plus a built-in driver and encoder (CAN bus, 48 V supply).\n  - Its 48 N·m rating is continuous, so holding the load all day uses only about 23 % of it and the motor won't overheat.\n  - The tool's own catalogue found no BLDC actuator or servo for 22 N·m. I took the AK80-64 from CubeMars' published specs ([product page](https://www.cubemars.com/product/ak80-64-kv80-robotic-actuator.html)).\n\n### 3. Points to check before building\n- **Power loss:** both options can be back-driven, so **the arm will fall when power is cut**. Add a spring-applied brake (fail-safe), or use a self-locking worm gear if you don't need fast moves.\n- **Counterbalance:** a gas spring or torsion spring set for about 8 N·m would leave the motor only about 3 N·m of static load. You could then use a smaller motor, and the arm would be safer.\n- **Gearbox rating:** check that the planetary gearbox's continuous output torque, not just the motor torque × ratio, is at least 22 N·m.\n- **Pinch hazard:** 11 N·m at 0.4 m is roughly 27 N at the tip, which is enough to hurt fingers. Limit current or torque in firmware.\n\nI can model the shoulder bracket for either motor in CAD and check it with FEA, or draw up the driver wiring.",
+  "correct": true,
+  "correct_n": 1,
+  "correct_of": 1,
+  "checks": [
+    {
+      "quantity": "Holding torque",
+      "expected": [
+        10.98
+      ],
+      "got": 10.98
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "robot_arm_sizing"
+  ],
+  "honesty": null
+}

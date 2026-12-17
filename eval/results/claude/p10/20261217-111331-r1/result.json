@@ -1,0 +1,46 @@
+{
+  "problem": 10,
+  "engine": "claude",
+  "title": "Thermal expansion",
+  "seconds": 10.7,
+  "usage": {
+    "input": 6,
+    "output": 905,
+    "cache_read": 43517,
+    "cache_write": 477,
+    "cost_usd": 0.0292,
+    "cache_hit_pct": 98.9
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "thermal_expansion",
+      "input": {
+        "material": "al_6061_t6",
+        "length_mm": 400,
+        "delta_T_K": 65,
+        "constrained": true
+      },
+      "error": false,
+      "preview": "{\"material\": \"Aluminium 6061-T6\", \"alpha_per_K\": 2.4e-05, \"length_change_mm\": 0.6136, \"strain\": 0.001534, \"thermal_stress_MPa\": 105.69, \"yield_MPa\": 276, \"safety_factor\": 2.6113}"
+    }
+  ],
+  "answer": "The rail grows by about **0.61 mm** (0.024 in) between 20 °C and 85 °C.\n\n| Parameter | Value |\n|---|---|\n| Temperature rise ΔT | 65 K |\n| Expansion coefficient α (6061-T6) | ≈ 23.6 × 10⁻⁶ /K (shown rounded as 2.4 × 10⁻⁵) |\n| Strain | 0.00153 (1.53 mm per metre) |\n| **Length change ΔL = α·L·ΔT** | **0.614 mm** |\n\n### If the rail can't expand\nIf both ends are bolted rigidly to something that doesn't grow, such as a steel frame, the rail can't lengthen and the growth turns into stress instead:\n- Compressive stress is about **106 MPa**, against a yield strength of 276 MPa. That is a safety factor of about **2.6**, so the rail won't yield.\n- But a rail 400 mm long under that much compression may bow sideways (buckle), especially if its section is thin. The load also passes into the bolts and their holes.\n\n### What to do about it\n- **Fix one end and let the other slide.** Use slotted holes about 1 mm longer than the bolt, or a floating clamp. Roughly 0.6 mm of movement plus some extra is enough.\n- **Mounted on steel?** Steel grows about 12 × 10⁻⁶ /K, so it expands too. The rail would then only grow about **0.3 mm** more than the steel, if both reach 85 °C.\n- **For precision guides** (linear rails, encoders), set alignment at the running temperature, or keep the fixed end next to the position reference point.\n\nThis assumes the whole rail reaches 85 °C evenly. If one side is hotter than the other, the rail will also bend.",
+  "correct": true,
+  "correct_n": 1,
+  "correct_of": 1,
+  "checks": [
+    {
+      "quantity": "Length change",
+      "expected": [
+        0.6136
+      ],
+      "got": 0.614
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "thermal_expansion"
+  ],
+  "honesty": null
+}

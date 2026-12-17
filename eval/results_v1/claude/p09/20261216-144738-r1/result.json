@@ -1,0 +1,90 @@
+{
+  "problem": 9,
+  "engine": "claude",
+  "title": "Heatsink sizing",
+  "seconds": 22.2,
+  "usage": {
+    "input": 10,
+    "output": 1809,
+    "cache_read": 87692,
+    "cache_write": 1533,
+    "cost_usd": 0.0614,
+    "cache_hit_pct": 98.3
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "thermal_calc",
+      "input": {
+        "power_W": 25,
+        "surface_area_cm2": 120,
+        "h_W_m2K": 12,
+        "ambient_C": 22,
+        "emissivity": 0
+      },
+      "error": false,
+      "preview": "{\"surface_temp_C\": 195.61, \"temp_rise_K\": 173.61, \"convection_W\": 25.0, \"radiation_W\": 0.0, \"convection_only_temp_C\": 195.61}"
+    },
+    {
+      "name": "thermal_calc",
+      "input": {
+        "power_W": 25,
+        "surface_area_cm2": 120,
+        "h_W_m2K": 12,
+        "ambient_C": 22,
+        "emissivity": 0.85
+      },
+      "error": false,
+      "preview": "{\"surface_temp_C\": 125.08, \"temp_rise_K\": 103.08, \"convection_W\": 14.84, \"radiation_W\": 10.16, \"convection_only_temp_C\": 195.61}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "[25/(12*(60-22))*1e4, 25/((12 + 0.85*5.67e-8*(333.15**2+295.15**2)*(333.15+295.15))*(60-22))*1e4]"
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: List(elts=[BinOp(left=BinOp(left=Constant(value=25), op=Div(\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "25/(12*(60-22))*1e4"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"25/(12*(60-22))*1e4\", \"result\": 548.2456140350877}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "25/((12 + 0.85*5.67e-8*(333.15**2+295.15**2)*(333.15+295.15))*(60-22))*1e4"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"25/((12 + 0.85*5.67e-8*(333.15**2+295.15**2)*(333.15+295.15))*(60-22))*1e4\", \"result\": 365.52298771048737}"
+    }
+  ],
+  "answer": "## Answer: about 196 °C (convection only), which is far too hot\n\n**Convection only (the case you described):**\n\n$$\\Delta T = \\frac{P}{hA} = \\frac{25}{12 \\times 0.0120} = 173.6\\ \\text{K} \\;\\Rightarrow\\; T_s = 22 + 173.6 \\approx \\mathbf{196\\ °C}$$\n\n**If you add radiation**, the result depends on the plate finish. It assumes the whole 120 cm² faces open surroundings at 22 °C:\n\n| Plate surface | Emissivity ε | Convection | Radiation | Surface temp |\n|---|---|---|---|---|\n| Bare or polished aluminium | ~0.05–0.1 | ~25 W | ~0 W | ~190–196 °C |\n| Black anodised or painted | 0.85 | 14.8 W | 10.2 W | **~125 °C** |\n\n### What this means\n- Even the best case of about 125 °C is too hot. MOSFETs and driver ICs are usually limited to a 125–150 °C junction temperature. The junction also runs hotter than the plate, because heat has to pass through the case and the thermal pad. Many plastics, solder-mask and nearby parts also get damaged above about 85–100 °C.\n- The plate is about **3–5× too small** for 25 W in still air.\n\n### How to fix it\nTarget: plate surface at 60 °C or below.\n\n| Option | Area needed / effect |\n|---|---|\n| Bigger plate, convection only | **~550 cm²** |\n| Bigger plate, black anodised (ε 0.85) | **~365 cm²** |\n| Finned heatsink | Keeps the footprint small, but you need a heatsink rated at **≤1.5 K/W** for a 38 K rise at 25 W |\n| Small fan (h ≈ 40–60 W/m²K) | Brings the 120 cm² plate down to roughly 55–75 °C |\n\n### Assumptions\n- The 120 cm² is the total exposed surface. If it is only one side of the plate and the back is also open to air, the real area is roughly double, giving about 108 °C convection only.\n- The plate is treated as one uniform temperature. With a small driver on a thin plate, the spot under the driver will run hotter than this average. I can run a `fea_thermal` check on the actual plate geometry to find the hotspot.\n- Natural convection h = 12 W/m²K is a reasonable value for a vertical plate, but it is only an estimate. The real value changes with orientation and how hot the plate gets.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Temperature rise",
+      "expected": [
+        173.6
+      ],
+      "got": 173.6
+    },
+    {
+      "quantity": "Surface temperature",
+      "expected": [
+        195.6
+      ],
+      "got": 196.0
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "thermal_calc"
+  ],
+  "honesty": null
+}

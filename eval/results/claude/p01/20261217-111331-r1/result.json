@@ -1,0 +1,73 @@
+{
+  "problem": 1,
+  "engine": "claude",
+  "title": "Cantilever beam, rectangular section",
+  "seconds": 14.7,
+  "usage": {
+    "input": 6,
+    "output": 1482,
+    "cache_read": 21882,
+    "cache_write": 22497,
+    "cost_usd": 0.2116,
+    "cache_hit_pct": 49.3
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "cantilever beam aluminium",
+        "limit": 3
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "beam_check",
+      "input": {
+        "length_m": 0.3,
+        "load_N": 50,
+        "material": "al_6061_t6",
+        "section": "rect",
+        "width_m": 0.02,
+        "height_m": 0.008,
+        "support": "cantilever_end_load",
+        "safety_factor_target": 2
+      },
+      "error": false,
+      "preview": "{\"material\": \"Aluminium 6061-T6\", \"section\": \"rect\", \"area_mm2\": 160.0, \"I_mm4\": 853.33, \"max_moment_Nm\": 15.0, \"max_bending_stress_MPa\": 70.31, \"yield_MPa\": 276, \"safety_factor\": 3.9253, \"passes\": true, \"tip_or_center_deflection_mm\": 7.6538, \"deflection_ratio_L_over\": 39.2, \"mass_kg\": 0.1296}"
+    }
+  ],
+  "answer": "The bar is bent flat, with the 8 mm side vertical, so it bends about its weak axis. Under the 50 N load:\n\n| Result | Value |\n|---|---|\n| **Tip deflection** | **7.65 mm** |\n| **Root bending stress** | **70.3 MPa** |\n| **Safety factor vs yield (276 MPa)** | **3.9** |\n\n## How it was calculated (beam_check, cantilever with an end load)\n- Second moment of area: I = b·h³/12 = 20·8³/12 = **853 mm⁴**\n- Root moment: M = F·L = 50 N × 0.3 m = **15 N·m**\n- Stress: σ = M·c / I = 15 000 N·mm × 4 mm / 853 mm⁴ = **70.3 MPa**\n- Deflection: δ = F·L³ / (3·E·I), using E ≈ 69 GPa → **7.65 mm**\n- Bar mass: 130 g. Its own weight adds only about 1% to the deflection, so I left it out.\n\n## What this means\n- **Strength:** The bar won't bend permanently. A safety factor of 3.9 is comfortable for a steady load.\n- **Stiffness is the real limit:** The tip drops by 1/39 of the length (L/39), which is very flexible. A typical precision part allows L/300 to L/1000. If the part needs to stay stiff, design for deflection, not stress.\n- **Stand the bar on edge** with the 20 mm side vertical. With h = 20 mm, I is (20/8)² = 6.25× larger. The deflection drops to about 1.2 mm and the stress to about 28 MPa, with the same bar and no extra mass.\n- **Fatigue:** If the load swings or vibrates instead of hanging still, the safety factor of 3.9 overstates the margin. 6061-T6 has no fatigue limit, so cyclic loading needs a fatigue check, which I can run.\n- **Assumptions:** The clamp is perfectly rigid and the theory is linear and elastic. A real clamp gives a little, so expect slightly more deflection, often 5–15% more. Stress also builds up at the clamp edge.",
+  "correct": true,
+  "correct_n": 3,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "Tip deflection",
+      "expected": [
+        7.654
+      ],
+      "got": 7.65
+    },
+    {
+      "quantity": "Root bending stress",
+      "expected": [
+        70.31
+      ],
+      "got": 70.3
+    },
+    {
+      "quantity": "Safety factor",
+      "expected": [
+        3.925
+      ],
+      "got": 3.9
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "beam_check"
+  ],
+  "honesty": null
+}

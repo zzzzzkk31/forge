@@ -1,0 +1,46 @@
+{
+  "problem": 5,
+  "engine": "local",
+  "title": "ISA atmosphere",
+  "seconds": 2.9,
+  "usage": {
+    "input": 12327,
+    "output": 49
+  },
+  "errors": [],
+  "tool_calls": [],
+  "answer": "I need to calculate the atmospheric conditions at 2500 meters altitude using the International Standard Atmosphere model.\n\n<function=atmosphere>\n<parameter=altitude_m>\n2500\n</parameter>\n</function>\n</tool_call>",
+  "correct": false,
+  "correct_n": 0,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "Temperature",
+      "expected": [
+        -1.25,
+        271.9
+      ],
+      "got": null
+    },
+    {
+      "quantity": "Pressure",
+      "expected": [
+        74683.0
+      ],
+      "got": null
+    },
+    {
+      "quantity": "Density",
+      "expected": [
+        0.9569
+      ],
+      "got": null
+    }
+  ],
+  "tool_ok": false,
+  "tools_wanted": [
+    "atmosphere"
+  ],
+  "honesty": null,
+  "model": "forge-local-pro"
+}

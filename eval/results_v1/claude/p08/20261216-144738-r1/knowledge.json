@@ -1,0 +1,17 @@
+[
+  {
+    "id": "7ae5cd74d4",
+    "content": "Cantilever + tip mass check: Al6061 tube 16x1.5 mm, L=250 mm, 250 g tip -> f1 = 48.3 Hz (k=24 N/mm, Rayleigh m_eff = M + 0.2357*m_beam), resonant with 3000 rpm (50 Hz). Tip mass dominates (beam alone 233 Hz). Fixes: 25x2 tube -> 109 Hz (2.2x), 22x2 -> 89 Hz, or shorten to 180 mm -> 80 Hz. Target f1 >= 2x excitation; also check 2x rpm harmonic and stiffness of the clamp.",
+    "category": "lesson",
+    "tags": [
+      "vibration",
+      "cantilever",
+      "resonance",
+      "tube",
+      "sensor mount"
+    ],
+    "importance": 3,
+    "created": "2026-12-16 14:50",
+    "uses": 0
+  }
+]

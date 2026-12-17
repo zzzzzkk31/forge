@@ -1,0 +1,81 @@
+{
+  "problem": 2,
+  "engine": "claude",
+  "title": "Round tube, simply supported",
+  "seconds": 18.2,
+  "usage": {
+    "input": 8,
+    "output": 1802,
+    "cache_read": 64796,
+    "cache_write": 995,
+    "cost_usd": 0.054,
+    "cache_hit_pct": 98.5
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "material_lookup",
+      "input": {
+        "query": "4130"
+      },
+      "error": false,
+      "preview": "{\"materials\": [{\"key\": \"steel_4130\", \"name\": \"Steel AISI 4130 (normalized)\", \"density\": 7850, \"E\": 205, \"yield\": 435, \"uts\": 670, \"cost\": \"low\", \"notes\": \"Chromoly tubing, weldable\", \"specific_strength_kNm_kg\": 55.4, \"specific_stiffness_MNm_kg\": 26.1}]}"
+    },
+    {
+      "name": "recall",
+      "input": {
+        "query": "4130 steel tube beam"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "beam_check",
+      "input": {
+        "length_m": 0.5,
+        "load_N": 800,
+        "material": "steel_4130",
+        "section": "round_tube",
+        "width_m": 0.025,
+        "height_m": 0.025,
+        "wall_m": 0.002,
+        "support": "simply_supported_center",
+        "safety_factor_target": 2
+      },
+      "error": false,
+      "preview": "{\"material\": \"Steel AISI 4130 (normalized)\", \"section\": \"round_tube\", \"area_mm2\": 144.51, \"I_mm4\": 9628.2, \"max_moment_Nm\": 100.0, \"max_bending_stress_MPa\": 129.83, \"yield_MPa\": 435, \"safety_factor\": 3.3506, \"passes\": true, \"tip_or_center_deflection_mm\": 1.0555, \"deflection_ratio_L_over\": 473.71, \"mass_kg\": 0.5672}"
+    }
+  ],
+  "answer": "Your tube passes comfortably: at 800 N it bends about **1.06 mm** at the centre, peaks at **≈130 MPa** stress and has a **safety factor of about 3.35** against yield.\n\n## Section properties\n| Property | Value |\n|---|---|\n| Inner diameter | 21 mm |\n| Cross-section area | 144.5 mm² |\n| Second moment of area, I = π/64·(25⁴ − 21⁴) | **9,628 mm⁴** |\n| Distance from centre to outer surface, c | 12.5 mm |\n| Mass (500 mm length) | 0.567 kg |\n\nMaterial: AISI 4130, normalized. E = 205 GPa, yield strength = 435 MPa, ultimate strength = 670 MPa.\n\n## Results (simply supported, 800 N point load at midspan)\n\n| Quantity | Formula | Result |\n|---|---|---|\n| Max bending moment | M = PL/4 = 800·0.5/4 | **100 N·m** (at midspan) |\n| Max bending stress | σ = M·c / I | **129.8 MPa** (outer fibre at midspan) |\n| Midspan deflection | δ = PL³ / (48·E·I) | **1.06 mm** (L/474) |\n| Safety factor vs yield | 435 / 129.8 | **3.35** ✅ |\n| Safety factor vs ultimate | 670 / 129.8 | 5.2 |\n| End shear (V = 400 N) | τ ≈ 2V/A | ~5.5 MPa (negligible) |\n\nI hand-checked the moment, I, stress and deflection against the tool output and they agree.\n\n## Things that can lower the margin\n1. **Welds.** If the tube is welded near midspan and not heat-treated afterwards, the metal next to the weld can be weaker than the parent tube. Plan on a yield strength of about 300–360 MPa there, which still gives a safety factor of about 2.3–2.8.\n2. **How the load is applied.** These numbers assume 800 N goes in as a clean point load on the tube's centre line. A narrow clamp or a bolt through the tube adds local crushing (ovalisation) stress. The tube is fairly thin-walled for its size (D/t = 12.5), so spread the load with a saddle or a clamp at least 20–25 mm wide, or use a welded boss.\n3. **Shock and fatigue.** If the 800 N is applied repeatedly, for example from vibration or cyclic loading, the safety factor of 3.35 is closer to a fatigue check than a static one. For about 10⁶+ cycles, 4130's fatigue limit is roughly 0.45 × 670 ≈ 300 MPa, before reductions for surface finish and welds. 130 MPa is fine for clean tube but marginal at a fillet-welded joint. Add a 2–3× shock factor if impacts are possible: 3× brings the stress to about 390 MPa, close to yield.\n4. **Support conditions.** \"Supported at both ends\" here means pinned ends. If the ends are actually clamped or welded rigidly, the peak stress roughly halves (and moves to the ends) and the deflection drops to about a quarter.\n\n**Bottom line:** under static load the tube is adequately strong and stiff (≈1 mm deflection). Detail how the load is applied to the tube and any welds before you rely on the 3.35 figure.",
+  "correct": true,
+  "correct_n": 3,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "Centre deflection",
+      "expected": [
+        1.056
+      ],
+      "got": 1.06
+    },
+    {
+      "quantity": "Bending stress",
+      "expected": [
+        129.8
+      ],
+      "got": 129.8
+    },
+    {
+      "quantity": "Safety factor",
+      "expected": [
+        3.351
+      ],
+      "got": 3.35
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "beam_check"
+  ],
+  "honesty": null
+}

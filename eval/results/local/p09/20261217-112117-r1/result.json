@@ -1,0 +1,51 @@
+{
+  "problem": 9,
+  "engine": "local",
+  "title": "Heatsink sizing",
+  "seconds": 16.2,
+  "usage": {
+    "input": 25417,
+    "output": 360
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "thermal_calc",
+      "input": {
+        "power_W": 25,
+        "surface_area_cm2": 120,
+        "ambient_C": 22,
+        "h_W_m2K": 12,
+        "emissivity": 0.05
+      },
+      "error": false,
+      "preview": "{\"surface_temp_C\": 186.83, \"temp_rise_K\": 164.83, \"convection_W\": 23.74, \"radiation_W\": 1.2648, \"convection_only_temp_C\": 195.61}"
+    }
+  ],
+  "answer": "I need to calculate the surface temperature of a 25 W motor driver mounted on a 120 cm² plate in still air at 22°C with a convection coefficient of 12 W/m²K.\n\nLet me use the thermal_calc tool to determine this temperature.\n\nBased on the thermal calculation, the motor driver mounted on the 120 cm² plate will reach a surface temperature of approximately **186.8°C** in still air at 22°C with a convection coefficient of 12 W/m²K.\n\nIf we consider only convection (ignoring radiation), the temperature would be slightly higher at **195.6°C**. The calculation shows that convection accounts for about 23.74 W of heat dissipation while radiation contributes about 1.26 W.\n\nThis temperature is quite high and suggests that additional cooling measures may be necessary, such as:\n- Increasing the plate surface area\n- Using a fan for forced convection\n- Improving heat spreading to the plate\n- Considering a heatsink or thermal interface material\n\nThe calculation assumes the motor driver dissipates 25 W of power and that all this heat is transferred through convection to the surrounding air. The temperature rise is approximately 164.8°C above ambient, which is significant for electronic components.<tool_call>",
+  "correct": false,
+  "correct_n": 1,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Temperature rise",
+      "expected": [
+        173.6
+      ],
+      "got": null
+    },
+    {
+      "quantity": "Surface temperature",
+      "expected": [
+        195.6
+      ],
+      "got": 195.6
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "thermal_calc"
+  ],
+  "honesty": null,
+  "model": "forge-local-pro"
+}

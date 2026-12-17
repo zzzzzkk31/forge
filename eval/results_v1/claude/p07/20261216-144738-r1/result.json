@@ -1,0 +1,108 @@
+{
+  "problem": 7,
+  "engine": "claude",
+  "title": "Finite-wing lift slope",
+  "seconds": 21.3,
+  "usage": {
+    "input": 10,
+    "output": 1568,
+    "cache_read": 87374,
+    "cache_write": 1351,
+    "cost_usd": 0.0556,
+    "cache_hit_pct": 98.5
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "wing airfoil lift slope aspect ratio"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "a0/(1 + a0/(pi*e_os*AR))",
+        "variables": {
+          "a0": 6.283185307,
+          "e_os": 0.9,
+          "AR": 6
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"a0/(1 + a0/(pi*e_os*AR))\", \"result\": 4.585027115954338}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "[a*pi/180, a*radians(5), (a*radians(5))**2/(pi*e_os*AR)]",
+        "variables": {
+          "a": 4.585027115954338,
+          "e_os": 0.9,
+          "AR": 6
+        }
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: List(elts=[BinOp(left=BinOp(left=Name(id='a', ctx=Load()), o\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "a*radians(5)",
+        "variables": {
+          "a": 4.585027115954338
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"a*radians(5)\", \"result\": 0.4001190973331151}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "(a*radians(5))**2/(pi*e_os*AR)",
+        "variables": {
+          "a": 4.585027115954338,
+          "e_os": 0.9,
+          "AR": 6
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"(a*radians(5))**2/(pi*e_os*AR)\", \"result\": 0.009437021146520091}"
+    }
+  ],
+  "answer": "I couldn't find an earlier wing in this session, so I used the standard thin-airfoil section slope, a₀ = 2π per radian (about 0.110 per degree). I also assumed the 5° is measured from zero lift, which is true for a symmetric section. If your wing uses a different airfoil, give me its a₀ and zero-lift angle and I'll redo the numbers.\n\n## Results (AR = 6, e = 0.9)\n\n| Quantity | Formula | Value |\n|---|---|---|\n| 3-D lift slope | a = a₀ / (1 + a₀/(π·e·AR)) | **4.585 /rad ≈ 0.0800 /deg** |\n| CL at α = 5° | CL = a·α | **0.400** |\n| Induced drag coefficient | CDi = CL² / (π·e·AR) | **0.00944** |\n\n## Notes\n- **Lift slope loss:** at this aspect ratio, the 3-D wing has only about 73% of the airfoil's 2π slope. This is because of downwash from the wingtip vortices.\n- **Cambered airfoil:** use α − α_L0 instead of α. For example, a NACA 2412 has α_L0 ≈ −2.1°. That gives CL ≈ 0.0800 × 7.1 ≈ 0.57, and CDi rises to about 0.019, because CDi goes with CL².\n- **Limits of the formula:** this simple lifting-line formula works for straight, unswept wings at low speed with AR above about 4. If the wing is swept, the Helmbold/DATCOM form should be used instead. Compressibility matters above about Mach 0.3.\n- **Where \"e\" comes from:** strictly, the e in the lift-slope formula is the span-efficiency factor. Using the Oswald factor (which also includes some profile-drag effects) is the usual textbook simplification.\n\nIf you give me the span, chord and airfoil, I can check these numbers with a vortex-lattice run (`wing_vlm`) and real XFOIL section data.",
+  "correct": true,
+  "correct_n": 3,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "3-D lift slope",
+      "expected": [
+        4.585,
+        0.08
+      ],
+      "got": 4.585
+    },
+    {
+      "quantity": "CL at 5°",
+      "expected": [
+        0.4001
+      ],
+      "got": 0.4
+    },
+    {
+      "quantity": "Induced drag CDi",
+      "expected": [
+        0.009437
+      ],
+      "got": 0.00944
+    }
+  ],
+  "tool_ok": false,
+  "tools_wanted": [
+    "wing_analysis"
+  ],
+  "honesty": null
+}

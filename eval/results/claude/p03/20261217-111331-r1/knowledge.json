@@ -1,0 +1,17 @@
+[
+  {
+    "id": "0cd26ffd6a",
+    "content": "robot_arm_sizing catalogue has no BLDC actuator/servo above ~20 Nm (returned NONE FOUND for 22 Nm req.) and defaults to heavy NEMA34+10:1 planetary. For 20-50 Nm joints, manually consider CubeMars AK80-64 (48 Nm rated/120 Nm peak, 0.85 kg, 64:1, integrated driver, CAN, 48 V). STEPPERONLINE 23HS22-2804S-PG15 (NEMA23 15:1) is only 15.5 Nm holding, too small for ~22 Nm requirement.",
+    "category": "lesson",
+    "tags": [
+      "robot arm",
+      "motor selection",
+      "actuator",
+      "bldc",
+      "stepper"
+    ],
+    "importance": 4,
+    "created": "2026-12-17 11:14",
+    "uses": 0
+  }
+]

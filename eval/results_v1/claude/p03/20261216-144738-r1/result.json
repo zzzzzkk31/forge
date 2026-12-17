@@ -1,0 +1,153 @@
+{
+  "problem": 3,
+  "engine": "claude",
+  "title": "Robot arm holding torque",
+  "seconds": 53.9,
+  "usage": {
+    "input": 20,
+    "output": 4915,
+    "cache_read": 225705,
+    "cache_write": 7873,
+    "cost_usd": 0.1829,
+    "cache_hit_pct": 96.6
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "robot arm joint motor torque"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "(m_p*g*r_p + m_l*g*r_l)",
+        "variables": {
+          "m_p": 2.5,
+          "r_p": 0.4,
+          "m_l": 0.6,
+          "r_l": 0.2
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"(m_p*g*r_p + m_l*g*r_l)\", \"result\": 10.983448}"
+    },
+    {
+      "name": "robot_arm_sizing",
+      "input": {
+        "links": [
+          {
+            "length_m": 0.4,
+            "mass_kg": 0.6
+          }
+        ],
+        "payload_kg": 2.5,
+        "base_rotation": false
+      },
+      "error": false,
+      "preview": "{\"reach_m\": 0.4, \"joints\": [{\"joint\": 0, \"name\": \"J1 (shoulder pitch)\", \"static_torque_Nm\": 10.983, \"dynamic_torque_Nm\": 1.296, \"required_torque_with_SF_Nm\": 22.103, \"inertia_kgm2\": 0.432, \"motor\": \"NEMA34 118mm stepper\", \"motor_type\": \"stepper\", \"gear_ratio\": 10, \"gearbox\": \"planetary\", \"output_torque_Nm\": 36.125, \"output_speed_rad_s\": 1.5, \"drive_mass_kg\": 4.1, \"approx_price_usd\": 120, \"torque_m"
+    },
+    {
+      "name": "robot_arm_sizing",
+      "input": {
+        "links": [
+          {
+            "length_m": 0.4,
+            "mass_kg": 0.6
+          }
+        ],
+        "payload_kg": 2.5,
+        "base_rotation": false,
+        "allowed_motor_types": [
+          "bldc_actuator",
+          "servo"
+        ]
+      },
+      "error": false,
+      "preview": "{\"reach_m\": 0.4, \"joints\": [{\"joint\": 0, \"name\": \"J1 (shoulder pitch)\", \"static_torque_Nm\": 10.983, \"dynamic_torque_Nm\": 1.296, \"required_torque_with_SF_Nm\": 22.103, \"inertia_kgm2\": 0.432, \"motor\": \"NONE FOUND - reduce link mass/length/payload or allow bigger actuators\"}], \"base\": null, \"total_moving_mass_kg\": 5.1, \"payload_kg\": 2.5, \"assumptions\": \"Worst-case horizontal extension, rigid links, Co"
+    },
+    {
+      "name": "code_execution",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "code_execution",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "code_execution",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "[1.03*20*0.75, 1.03*20*0.75/10.983, 36.125/10.983, (10.983+1.296)*1.8]"
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: List(elts=[BinOp(left=BinOp(left=Constant(value=1.03), op=Mu\"}"
+    },
+    {
+      "name": "code_execution",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "remember",
+      "input": {
+        "category": "lesson",
+        "content": "Single joint, 2.5 kg at 400 mm plus a 0.6 kg link (CoM at 200 mm): static torque 10.98 N·m, 22.1 N·m with SF 1.8 + dynamics. The catalogue picked NEMA34 118 mm + 10:1 planetary (36 N·m, 4.1 kg). The StepperOnline 23HS22-2804S-HG20 (NEMA23, 20:1, 75% eff.) gives only about 15.5 N·m, and its gearbox allows 20 N·m max, so it is too small for about 22 N·m. robot_arm_sizing found no servo or bldc_actuator in its catalogue for about 22 N·m. The web_search result in code_execution is a JSON string: json.loads it.",
+        "tags": [
+          "robot arm",
+          "joint torque",
+          "stepper",
+          "nema23",
+          "nema34",
+          "tool quirk"
+        ],
+        "importance": 3
+      },
+      "error": false,
+      "preview": "{\"stored\": true, \"id\": \"0bf0002a4f\"}"
+    }
+  ],
+  "answer": "## Holding torque\n\nThe worst case is when the arm is horizontal, because then gravity acts at the full lever arm.\n\n| Contribution | Calculation | Torque |\n|---|---|---|\n| Payload | 2.5 kg × 9.81 × 0.40 m | 9.81 N·m |\n| Link | 0.6 kg × 9.81 × 0.20 m | 1.18 N·m |\n| **Static holding torque** | | **10.98 N·m** |\n| Dynamic torque (3 rad/s² acceleration) | | +1.30 N·m |\n| **Design torque** (×1.8 safety factor) | (10.98 + 1.30) × 1.8 | **22.1 N·m** |\n\nSo the joint has to **hold 11 N·m**, and you should **size the drive for about 22 N·m**. Stepper torque drops as speed rises and you'll get bumps and extra loads, so you need the margin.\n\n## Motor choice\n\n**Recommended: a NEMA 34 stepper (118 mm body) with a 10:1 planetary gearbox.**\n- Output is about 36 N·m. That's 63 % above the 22.1 N·m design torque and about 3.3× the static holding torque.\n- Output speed is about 1.5 rad/s (≈ 14 rpm).\n- The motor and gearbox weigh about 4.1 kg and cost about US$120.\n- Use a closed-loop (encoder) version, or a driver with stall detection, so that a missed step can't drop the payload without you knowing.\n\n**Why not something smaller?**\n- **NEMA 23 with a 20:1 gearbox** (StepperOnline 23HS22-2804S-HG20, a common ready-made set): the motor has 1.03 N·m holding torque before the gearbox, and the gearbox is 75 % efficient with a 20 N·m maximum permissible torque. That gives about 15.5 N·m at the output. This holds the load statically with only a 1.4× margin, and the gearbox limit is below the 22 N·m design torque. **Too small.**\n- **Hobby servos and the BLDC actuators in my catalogue:** none can deliver about 22 N·m continuously. Industrial-grade geared BLDC actuators in this class do exist, but they cost several hundred dollars.\n\n## Two things to get right\n\n1. **Holding the load with the power off.** A planetary gearbox can be turned from the output side, so the arm will fall when the power is cut. Choose a motor with a **built-in electromagnetic brake**, or use a worm or harmonic drive that the load can't turn backwards.\n2. **Use a counterbalance if you can.** The 4.1 kg drive sits on the joint axis, so it adds no torque to this joint. It does add mass to everything upstream. A spring or gas-strut counterbalance sized for about 8–9 N·m would bring the net torque down to about 2–3 N·m. Then a NEMA 23 with a 10:1 gearbox (≈1 kg) would be enough, and the arm would be lighter and safer.\n\n**Limits of this estimate:**\n- It treats the link as rigid and the payload as a point mass at 400 mm. If the gripper's centre of mass is beyond 400 mm, increase the torque in proportion to its extra distance.\n- The stepper's speed derating (50 %) is a rule of thumb. Check it against the real motor's torque–speed curve at your supply voltage.\n\nTell me how many joints the full arm has and I can size them all together, including the shaft bearings and the CAD for the motor bracket.",
+  "correct": true,
+  "correct_n": 1,
+  "correct_of": 1,
+  "checks": [
+    {
+      "quantity": "Holding torque",
+      "expected": [
+        10.98
+      ],
+      "got": 10.98
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "robot_arm_sizing"
+  ],
+  "honesty": null
+}

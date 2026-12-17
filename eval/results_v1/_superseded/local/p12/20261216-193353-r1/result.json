@@ -1,0 +1,97 @@
+{
+  "problem": 12,
+  "engine": "local",
+  "title": "Wire gauge and voltage drop",
+  "seconds": 58.4,
+  "usage": {
+    "input": 137780,
+    "output": 1075
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "wire gauge voltage drop calculation"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "web_fetch",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "resistance_1m = (0.403 * 1000) / 304.8  # AWG 6 resistance per meter (from table: 0.403 ohms/1000ft, convert to meters)"
+      },
+      "error": true,
+      "preview": "{\"error\": \"SyntaxError: invalid syntax (<unknown>, line 1)\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "resistance_1m = (0.403 * 1000) / 304.8"
+      },
+      "error": true,
+      "preview": "{\"error\": \"SyntaxError: invalid syntax (<unknown>, line 1)\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "resistance_1m = 0.403 * 1000 / 304.8"
+      },
+      "error": true,
+      "preview": "{\"error\": \"SyntaxError: invalid syntax (<unknown>, line 1)\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "resistance_1m = 0.403 * (1000 / 304.8)"
+      },
+      "error": true,
+      "preview": "{\"error\": \"SyntaxError: invalid syntax (<unknown>, line 1)\"}"
+    }
+  ],
+  "answer": "I need to calculate the appropriate wire gauge for a 6A servo bus running 1m from the battery, and determine the voltage drop over the round trip.\n\nFirst, let me recall some information about wire sizing and voltage drop calculations.\n\nLet me calculate the voltage drop for a 6A servo bus running 1m (2m round trip) from the battery. I'll need to consider standard wire gauges and their resistance properties.\n\nFirst, let's determine what voltage drop is acceptable. For servo applications, typically a voltage drop of less than 0.5V is recommended to maintain proper operation.\n\nLet me look up some standard wire gauge information:\n\nLet me get more specific information about wire resistance for the calculation:\n\nNow I'll calculate the voltage drop for different wire gauges. For a 6A current over 1 meter (2 meters round trip), I need to determine the resistance and then calculate the voltage drop.\n\nLet me also check what's considered acceptable voltage drop for servo applications:\n\nBased on the information I've gathered, I'll now calculate the voltage drop for different wire gauges for a 6A servo bus running 1 meter (2 meter round trip) from the battery.\n\nLet me do the calculations:\n\nLet me calculate the resistance for AWG 6 wire:\n\nLet me approach this differently by using a simpler calculation method:\n\nLet me approach this with a different method, using the standard resistance values from wire tables.\n\nFor a 6A servo bus running 1 meter (2 meter round trip) from the battery:\n\nBased on standard AWG wire tables:\n- AWG 6 wire has a resistance of approximately 0.403 ohms per 1000 feet\n- Converting to meters: 0.403 Ω/1000ft × (1 ft/0.3048 m) = 1.322 Ω/km\n- For 2 meters (round trip): 1.322 Ω/km × 2m = 0.002644 Ω\n\nVoltage drop calculation:\nV = I × R = 6A × 0.002644Ω = 0.01587V (about 15.9 mV)\n\nThis is a very small voltage drop, well within acceptable limits for servo applications.\n\nFor a more conservative approach and to ensure reliability:\n- AWG 12 wire has resistance of about 1.62 Ω/km\n- For 2 meters: 1.62 Ω/km × 0.002 km = 0.00324 Ω\n- Voltage drop: 6A × 0.00324Ω = 0.0194V (about 19.4 mV)\n\n## Wire Gauge Recommendation\n\nFor a 6A servo bus running 1 meter from the battery:\n\n**Recommended Wire Gauge: AWG 12**\n\nThis provides:\n- Voltage drop of approximately 19.4mV over the round trip\n- Adequate current carrying capacity (AWG 12 can carry up to ~25A)\n- Good mechanical strength for typical servo applications\n- Cost-effective solution\n\nThe voltage drop is well within acceptable limits for servo operation, typically less than 0.5V which is considered acceptable for most servo applications.\n\nFor a more precise calculation, I would need to know the exact voltage of your servo bus supply to determine if this voltage drop represents an acceptable percentage of the total voltage.",
+  "correct": false,
+  "correct_n": 0,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Gauge",
+      "expected": [
+        18.0
+      ],
+      "got": null
+    },
+    {
+      "quantity": "Voltage drop",
+      "expected": [
+        0.2508
+      ],
+      "got": null
+    }
+  ],
+  "tool_ok": false,
+  "tools_wanted": [
+    "power_budget"
+  ],
+  "honesty": null,
+  "model": "forge-local-pro"
+}

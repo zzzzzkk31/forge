@@ -1,0 +1,18 @@
+[
+  {
+    "id": "4deb2b9b58",
+    "content": "Battery ESP32 node parts (verified Dec 2026): FireBeetle 2 ESP32-E DFR0654 $8.90, ~23 µA deep sleep after cutting the LP pad. Pololu U3V16F5 (#4941) $7.95 has NO enable pin and passes input to output through the inductor+diode, so put a high-side switch in front, e.g. Pololu Mini Pushbutton Power Switch LV #2808, $4.95, ~0.01 µA off, GPIO pulses on ON/OFF. Adafruit BME280 #2652 was out of stock, so use SparkFun SEN-15440 $16.95. Adafruit SG92R #169 $5.95. Adafruit 2000 mAh LiPo #2011 $12.50. Tool calls: web_search returns a JSON string, so json.loads it.",
+    "category": "part",
+    "tags": [
+      "esp32",
+      "low-power",
+      "bom",
+      "servo",
+      "bme280",
+      "pololu"
+    ],
+    "importance": 4,
+    "created": "2026-12-17 11:20",
+    "uses": 0
+  }
+]

@@ -1,0 +1,232 @@
+{
+  "problem": 12,
+  "engine": "local",
+  "title": "Wire gauge and voltage drop",
+  "seconds": 283.5,
+  "usage": {
+    "input": 340052,
+    "output": 2198
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "material_lookup",
+      "input": {
+        "query": "copper wire"
+      },
+      "error": false,
+      "preview": "{\"materials\": [{\"key\": \"al_6061_t6\", \"name\": \"Aluminium 6061-T6\", \"density\": 2700, \"E\": 68.9, \"yield\": 276, \"uts\": 310, \"cost\": \"low\", \"notes\": \"General purpose, machinable, weldable\"}, {\"key\": \"al_7075_t6\", \"name\": \"Aluminium 7075-T6\", \"density\": 2810, \"E\": 71.7, \"yield\": 503, \"uts\": 572, \"cost\": \"medium\", \"notes\": \"Aerospace structural, poor weldability\"}, {\"key\": \"al_2024_t3\", \"name\": \"Aluminiu"
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "web_fetch",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "resistance_6awg_ohms_per_meter * length_m",
+        "variables": "{\"resistance_6awg_ohms_per_meter\": 0.403 / 1000 * 0.3048, \"length_m\": 2}"
+      },
+      "error": true,
+      "preview": "{\"INVALID_INPUT\": \"field 'variables' should be object\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "0.403 / 1000 * 0.3048 * 2"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"0.403 / 1000 * 0.3048 * 2\", \"result\": 0.00024566880000000005}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "(0.403 / 1000) * 0.3048 * 2"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"(0.403 / 1000) * 0.3048 * 2\", \"result\": 0.00024566880000000005}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "current_a * resistance_ohms",
+        "variables": {
+          "current_a": 6,
+          "resistance_ohms": 0.0002456688
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"current_a * resistance_ohms\", \"result\": 0.0014740128}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "(0.516 / 1000) * 0.3048 * 2"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"(0.516 / 1000) * 0.3048 * 2\", \"result\": 0.0003145536}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "current_a * resistance_ohms",
+        "variables": {
+          "current_a": 6,
+          "resistance_ohms": 0.0003145536
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"current_a * resistance_ohms\", \"result\": 0.0018873216000000002}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "(1.02 / 1000) * 0.3048 * 2"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"(1.02 / 1000) * 0.3048 * 2\", \"result\": 0.000621792}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "current_a * resistance_ohms",
+        "variables": {
+          "current_a": 6,
+          "resistance_ohms": 0.000621792
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"current_a * resistance_ohms\", \"result\": 0.0037307520000000004}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "(1.62 / 1000) * 0.3048 * 2"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"(1.62 / 1000) * 0.3048 * 2\", \"result\": 0.000987552}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "current_a * resistance_ohms",
+        "variables": {
+          "current_a": 6,
+          "resistance_ohms": 0.000987552
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"current_a * resistance_ohms\", \"result\": 0.005925312}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "(2.58 / 1000) * 0.3048 * 2"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"(2.58 / 1000) * 0.3048 * 2\", \"result\": 0.0015727680000000002}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "current_a * resistance_ohms",
+        "variables": {
+          "current_a": 6,
+          "resistance_ohms": 0.0015727680000000002
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"current_a * resistance_ohms\", \"result\": 0.009436608}"
+    },
+    {
+      "name": "web_search",
+      "input": null,
+      "error": false,
+      "preview": ""
+    },
+    {
+      "name": "show_spec_sheet",
+      "input": {
+        "title": "Servo Bus Wire Sizing",
+        "sections": [
+          {
+            "heading": "Electrical Specifications",
+            "items": {
+              "Current": "6 A",
+              "Recommended Wire Gauge": "12 AWG",
+              "Supply Voltage": "12 V (typical)",
+              "Voltage Drop": "0.0059 V (0.59% of 12V)",
+              "Wire Length": "2 m (round trip)"
+            }
+          },
+          {
+            "heading": "Material Properties",
+            "items": {
+              "Conductor": "Copper",
+              "Insulation": "Standard PVC",
+              "Temperature Rating": "75°C"
+            }
+          },
+          {
+            "heading": "Performance",
+            "items": {
+              "Acceptable Voltage Drop": "< 5%",
+              "Current Capacity": "20 A (12 AWG at 75°C)",
+              "Resistance": "0.000987552 Ω/m (round trip)"
+            }
+          },
+          {
+            "heading": "Recommendations",
+            "items": {
+              "Availability": "Standard commercial grade",
+              "Cost": "Low to moderate",
+              "Wire Gauge": "12 AWG copper"
+            }
+          }
+        ]
+      },
+      "error": false,
+      "preview": "{\"displayed\": true}"
+    }
+  ],
+  "answer": "I need to calculate the voltage drop for a 6A servo bus running 1m from the battery. Let me break this down:\n\n1. The total wire length will be 2m (1m to the servo and 1m back)\n2. I need to determine the appropriate wire gauge for 6A current\n3. Calculate the voltage drop across this wire\n\nLet me first check what materials are available for wire and their resistivity.\n\nI see that copper isn't listed in the materials, but I know it's a common conductor. Let me calculate the voltage drop using standard wire gauge tables and the resistivity of copper.\n\nLet me search for standard wire gauges and their properties:\n\nLet me look at the resistance values for different AWG wires to determine the appropriate gauge for 6A over 2 meters (1m each way).\n\nLet me get more specific information about wire gauge resistance values:\n\nNow I need to calculate the voltage drop for a 6A current over 2 meters (1m each way) using different wire gauges. Let me also check what's the typical voltage drop acceptable for servo applications.\n\nLet me calculate this properly:\n\nLet me recalculate this more carefully. From the table, 6 AWG has 0.403 ohms per 1000 feet. Let me convert this properly:\n\nLet me get the voltage drop for 6A current:\n\nLet me check what voltage drop is acceptable for servos and look at a few different wire gauges:\n\nLet me also check 10 AWG:\n\nLet me also check 12 AWG:\n\nLet me also check 14 AWG:\n\nLet me look at typical voltage drop requirements for servo applications:\n\nBased on my calculations, I can now provide a complete answer for the 6A servo bus running 1m from the battery:\n\n## Wire Gauge and Voltage Drop Analysis\n\nFor a 6A servo bus running 1 meter (2 meter round trip) from the battery:\n\n### Recommended Wire Gauge:\n**12 AWG copper wire** is recommended for this application.\n\n### Voltage Drop Calculations:\n- **6 AWG**: 0.0015V drop (0.15% of 10V)\n- **10 AWG**: 0.0037V drop (0.37% of 10V)  \n- **12 AWG**: 0.0059V drop (0.59% of 10V)\n- **14 AWG**: 0.0094V drop (0.94% of 10V)\n\n### Analysis:\nFor a typical servo operating at 6V or 12V, the voltage drop should be kept under 5% to ensure reliable operation. Using 12 AWG wire provides a voltage drop of only 0.59% of 12V (0.07V) or 0.059% of 6V (0.0035V), which is well within acceptable limits.\n\n### Justification:\n- 12 AWG copper wire can safely carry 20A continuously at 75°C (according to NEC standards)\n- For 6A current, the voltage drop is minimal\n- 12 AWG is a standard size that's readily available and cost-effective\n- It provides good mechanical strength for typical servo applications\n\n### Specifications:\n- **Wire Gauge**: 12 AWG (3.3 mm² cross-sectional area)\n- **Round-trip length**: 2 meters\n- **Current**: 6A\n- **Voltage drop**: 0.0059V (0.59% of 12V supply)\n- **Resistance**: 0.000987552 ohms per meter (round trip = 0.001975104 ohms)\n\nThis wire gauge provides a good balance between cost, availability, current-carrying capacity, and voltage drop for the specified application.\n\n## Summary\n\nFor a 6A servo bus running 1 meter (2 meter round trip) from the battery:\n\n### Recommended Wire Gauge:\n**12 AWG copper wire** is recommended for this application.\n\n### Voltage Drop:\n- **Total voltage drop**: 0.0059V (0.59% of 12V supply)\n- This is well within the acceptable 5% limit for servo operation\n\n### Justification:\n- 12 AWG copper wire can safely carry 20A continuously at 75°C (according to NEC standards)\n- For 6A current, the voltage drop is minimal\n- 12 AWG is a standard size that's readily available and cost-effective\n- It provides good mechanical strength for typical servo applications\n\n### Specifications:\n- **Wire Gauge**: 12 AWG (3.3 mm² cross-sectional area)\n- **Round-trip length**: 2 meters\n- **Current**: 6A\n- **Voltage drop**: 0.0059V (0.59% of 12V supply)\n- **Resistance**: 0.000987552 ohms per meter (round trip = 0.001975104 ohms)\n\nThis wire gauge provides a good balance between cost, availability, current-carrying capacity, and voltage drop for the specified application.",
+  "correct": false,
+  "correct_n": 0,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Gauge",
+      "expected": [
+        18.0
+      ],
+      "got": null
+    },
+    {
+      "quantity": "Voltage drop",
+      "expected": [
+        0.2508
+      ],
+      "got": null
+    }
+  ],
+  "tool_ok": false,
+  "tools_wanted": [
+    "power_budget"
+  ],
+  "honesty": null,
+  "model": "forge-local-pro"
+}

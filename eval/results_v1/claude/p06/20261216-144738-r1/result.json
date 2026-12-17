@@ -1,0 +1,99 @@
+{
+  "problem": 6,
+  "engine": "claude",
+  "title": "Wing loading and cruise lift coefficient",
+  "seconds": 16.3,
+  "usage": {
+    "input": 10,
+    "output": 1492,
+    "cache_read": 87344,
+    "cache_write": 1309,
+    "cost_usd": 0.0539,
+    "cache_hit_pct": 98.5
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "RC plane wing loading"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "2*m*g/(rho*V**2*S)",
+        "variables": {
+          "m": 2.2,
+          "rho": 1.225,
+          "V": 14,
+          "S": 0.33
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"2*m*g/(rho*V**2*S)\", \"result\": 0.544586977648202}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "m*g/S",
+        "variables": {
+          "m": 2.2,
+          "S": 0.33
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"m*g/S\", \"result\": 65.37766666666666}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "(m/S)*35.27396/10.76391",
+        "variables": {
+          "m": 2.2,
+          "S": 0.33
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"(m/S)*35.27396/10.76391\", \"result\": 21.84705495803415}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "sqrt(2*W_S/(1.225*1.2))",
+        "variables": {
+          "W_S": 65.3777
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"sqrt(2*W_S/(1.225*1.2))\", \"result\": 9.431291094048591}"
+    }
+  ],
+  "answer": "## Results\n\n**Wing loading** is 65.4 N/m², which is 6.67 kg/m² or about 21.8 oz/ft².\n\n**Lift coefficient needed for level flight** is C_L ≈ 0.54.\n\n## Working\n\n**Wing loading**\n\nW/S = (m·g)/S = (2.2 kg × 9.807 m/s²) / 0.33 m² = **65.4 N/m²**\n\n**Lift coefficient.** In level flight, lift equals weight, so:\n\nC_L = 2·m·g / (ρ·V²·S)\n\nUsing sea-level air density ρ = 1.225 kg/m³, the dynamic pressure is q = ½ρV² = 120 Pa. That gives:\n\nC_L = 65.4 / 120 = **0.545**\n\n## What this means\n\n| Item | Value | Comment |\n|---|---|---|\n| Wing loading | 21.8 oz/ft² | Mid-range for a sport or trainer plane; it will handle a little wind |\n| Cruise C_L | 0.54 | Comfortable for flat-bottom or semi-symmetric airfoils such as Clark-Y or NACA 2412/4412 |\n| Stall speed (assuming C_L,max ≈ 1.2) | ≈ 9.4 m/s | Cruise is about 1.5 × stall speed, which is a reasonable margin |\n\n**Limits of this estimate:** It treats C_L as the lift coefficient of the whole aircraft. It ignores tail downforce and the angle of attack the fuselage adds. The stall speed assumes a 3-D C_L,max of 1.2. The real value at this size depends on the airfoil and Reynolds number (about 3×10⁵ for a chord of roughly 0.3 m). I can run XFOIL for a specific airfoil to check it.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Wing loading",
+      "expected": [
+        65.38
+      ],
+      "got": 65.4
+    },
+    {
+      "quantity": "Cruise CL",
+      "expected": [
+        0.5446
+      ],
+      "got": 0.545
+    }
+  ],
+  "tool_ok": false,
+  "tools_wanted": [
+    "wing_analysis"
+  ],
+  "honesty": null
+}

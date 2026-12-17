@@ -1,0 +1,16 @@
+[
+  {
+    "id": "4c6ad30cba",
+    "content": "power_budget tool assumes only 50% usable LiPo energy (very conservative). For drones, also quote the standard 80% depth-of-discharge figure (3.7 V/cell resting). Hover current is not the sizing case for C-rating: size for full-throttle peaks (~2-3x hover) and remember advertised hobby C-ratings are inflated.",
+    "category": "lesson",
+    "tags": [
+      "battery",
+      "lipo",
+      "drone",
+      "power_budget"
+    ],
+    "importance": 3,
+    "created": "2026-12-17 11:15",
+    "uses": 0
+  }
+]

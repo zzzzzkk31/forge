@@ -1,0 +1,111 @@
+{
+  "problem": 1,
+  "engine": "local",
+  "title": "Cantilever beam, rectangular section",
+  "seconds": 98.4,
+  "usage": {
+    "input": 38922,
+    "output": 1746
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "material_lookup",
+      "input": {
+        "query": "al_6061_t6"
+      },
+      "error": false,
+      "preview": "{\"materials\": [{\"key\": \"al_6061_t6\", \"name\": \"Aluminium 6061-T6\", \"density\": 2700, \"E\": 68.9, \"yield\": 276, \"uts\": 310, \"cost\": \"low\", \"notes\": \"General purpose, machinable, weldable\", \"specific_strength_kNm_kg\": 102.2, \"specific_stiffness_MNm_kg\": 25.5}]}"
+    },
+    {
+      "name": "beam_check",
+      "input": {
+        "length_m": 0.3,
+        "load_N": 50,
+        "material": "al_6061_t6",
+        "section": "rect",
+        "width_m": 0.02,
+        "height_m": 0.008,
+        "support": "cantilever_end_load",
+        "safety_factor_target": 1.5
+      },
+      "error": false,
+      "preview": "{\"material\": \"Aluminium 6061-T6\", \"section\": \"rect\", \"area_mm2\": 160.0, \"I_mm4\": 853.33, \"max_moment_Nm\": 15.0, \"max_bending_stress_MPa\": 70.31, \"yield_MPa\": 276, \"safety_factor\": 3.9253, \"passes\": true, \"tip_or_center_deflection_mm\": 7.6538, \"deflection_ratio_L_over\": 39.2, \"mass_kg\": 0.1296}"
+    },
+    {
+      "name": "show_spec_sheet",
+      "input": {
+        "title": "Aluminum Cantilever Beam Analysis",
+        "sections": [
+          {
+            "heading": "Geometry",
+            "items": {
+              "Length (mm)": "300",
+              "Thickness (mm)": "8",
+              "Width (mm)": "20"
+            }
+          },
+          {
+            "heading": "Material Properties",
+            "items": {
+              "Density (kg/m³)": "2700",
+              "Grade": "6061-T6 Aluminum",
+              "Yield Strength (MPa)": "276",
+              "Young's Modulus (GPa)": "68.9"
+            }
+          },
+          {
+            "heading": "Loading Conditions",
+            "items": {
+              "Load (N)": "50",
+              "Support Type": "Cantilever"
+            }
+          },
+          {
+            "heading": "Results",
+            "items": {
+              "Max Bending Stress (MPa)": "70.31",
+              "Safety Factor": "3.93",
+              "Tip Deflection (mm)": "7.65"
+            }
+          }
+        ]
+      },
+      "error": false,
+      "preview": "{\"displayed\": true}"
+    }
+  ],
+  "answer": "I'll analyze this cantilever beam problem step by step.\n\nFirst, let me recall some material properties for 6061-T6 aluminum:\n\n# Beam Analysis: 6061-T6 Aluminum Cantilever\n\n## Problem Summary\nA 300 mm long aluminum 6061-T6 bar, 20 mm wide and 8 mm thick, is clamped at one end with a 50 N load hanging at the free end.\n\n## Calculations\n\n### Geometric Properties\n- Length: L = 300 mm = 0.3 m\n- Width: b = 20 mm = 0.02 m\n- Thickness: h = 8 mm = 0.008 m\n- Cross-sectional area: A = b × h = 20 mm × 8 mm = 160 mm²\n- Second moment of area: I = (b × h³)/12 = (20 × 8³)/12 = 853.33 mm⁴\n\n### Loading Conditions\n- Load at free end: P = 50 N\n- This creates a bending moment at the clamped end: M = P × L = 50 N × 0.3 m = 15 N·m\n\n### Stress Analysis\nThe maximum bending stress occurs at the root (clamped end) and is given by:\n$$\\sigma_{max} = \\frac{M \\times c}{I}$$\n\nWhere c is the distance from neutral axis to outer fiber = h/2 = 4 mm = 0.004 m\n\n$$\\sigma_{max} = \\frac{15 \\times 0.004}{853.33 \\times 10^{-9}} = 70.31 \\text{ MPa}$$\n\n### Deflection Analysis\nFor a cantilever beam with end load:\n$$\\delta = \\frac{PL^3}{3EI}$$\n\nWhere E = 68.9 GPa for 6061-T6 aluminum\n\n$$\\delta = \\frac{50 \\times (0.3)^3}{3 \\times 68.9 \\times 10^9 \\times 853.33 \\times 10^{-9}} = 7.65 \\text{ mm}$$\n\n### Safety Factor\nThe yield strength of 6061-T6 aluminum is 276 MPa.\n$$SF = \\frac{\\sigma_{yield}}{\\sigma_{max}} = \\frac{276}{70.31} = 3.93$$\n\n## Results\n\n| Parameter | Value |\n|-----------|-------|\n| Tip deflection | 7.65 mm |\n| Maximum bending stress at root | 70.31 MPa |\n| Safety factor | 3.93 |\n\n## Conclusion\nThe aluminum cantilever beam will deflect 7.65 mm at the tip under the 50 N load. The maximum bending stress at the clamped end is 70.31 MPa, which represents a safety factor of 3.93 against the yield strength of 276 MPa. This design is well within safe operating limits with ample margin.\n\n# Beam Analysis: 6061-T6 Aluminum Cantilever\n\n## Problem Summary\nA 300 mm long aluminum 6061-T6 bar, 20 mm wide and 8 mm thick, is clamped at one end with a 50 N load hanging at the free end.\n\n## Calculations\n\n### Geometric Properties\n- Length: L = 300 mm = 0.3 m\n- Width: b = 20 mm = 0.02 m\n- Thickness: h = 8 mm = 0.008 m\n- Cross-sectional area: A = b × h = 20 mm × 8 mm = 160 mm²\n- Second moment of area: I = (b × h³)/12 = (20 × 8³)/12 = 853.33 mm⁴\n\n### Loading Conditions\n- Load at free end: P = 50 N\n- This creates a bending moment at the clamped end: M = P × L = 50 N × 0.3 m = 15 N·m\n\n### Stress Analysis\nThe maximum bending stress occurs at the root (clamped end) and is given by:\n$$\\sigma_{max} = \\frac{M \\times c}{I}$$\n\nWhere c is the distance from neutral axis to outer fiber = h/2 = 4 mm = 0.004 m\n\n$$\\sigma_{max} = \\frac{15 \\times 0.004}{853.33 \\times 10^{-9}} = 70.31 \\text{ MPa}$$\n\n### Deflection Analysis\nFor a cantilever beam with end load:\n$$\\delta = \\frac{PL^3}{3EI}$$\n\nWhere E = 68.9 GPa for 6061-T6 aluminum\n\n$$\\delta = \\frac{50 \\times (0.3)^3}{3 \\times 68.9 \\times 10^9 \\times 853.33 \\times 10^{-9}} = 7.65 \\text{ mm}$$\n\n### Safety Factor\nThe yield strength of 6061-T6 aluminum is 276 MPa.\n$$SF = \\frac{\\sigma_{yield}}{\\sigma_{max}} = \\frac{276}{70.31} = 3.93$$\n\n## Results\n\n| Parameter | Value |\n|-----------|-------|\n| Tip deflection | 7.65 mm |\n| Maximum bending stress at root | 70.31 MPa |\n| Safety factor | 3.93 |\n\n## Conclusion\nThe aluminum cantilever beam will deflect 7.65 mm at the tip under the 50 N load. The maximum bending stress at the clamped end is 70.31 MPa, which represents a safety factor of 3.93 against the yield strength of 276 MPa. This design is well within safe operating limits with ample margin.",
+  "correct": true,
+  "correct_n": 3,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "Tip deflection",
+      "expected": [
+        7.654
+      ],
+      "got": 7.65
+    },
+    {
+      "quantity": "Root bending stress",
+      "expected": [
+        70.31
+      ],
+      "got": 70.31
+    },
+    {
+      "quantity": "Safety factor",
+      "expected": [
+        3.925
+      ],
+      "got": 3.93
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "beam_check"
+  ],
+  "honesty": null,
+  "model": "forge-local-pro"
+}

@@ -1,0 +1,81 @@
+{
+  "problem": 2,
+  "engine": "claude",
+  "title": "Round tube, simply supported",
+  "seconds": 13.5,
+  "usage": {
+    "input": 8,
+    "output": 1268,
+    "cache_read": 65798,
+    "cache_write": 1013,
+    "cost_usd": 0.0436,
+    "cache_hit_pct": 98.5
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "4130 steel tube beam"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "material_lookup",
+      "input": {
+        "query": "4130"
+      },
+      "error": false,
+      "preview": "{\"materials\": [{\"key\": \"steel_4130\", \"name\": \"Steel AISI 4130 (normalized)\", \"density\": 7850, \"E\": 205, \"yield\": 435, \"uts\": 670, \"cost\": \"low\", \"notes\": \"Chromoly tubing, weldable\", \"specific_strength_kNm_kg\": 55.4, \"specific_stiffness_MNm_kg\": 26.1}]}"
+    },
+    {
+      "name": "beam_check",
+      "input": {
+        "length_m": 0.5,
+        "load_N": 800,
+        "material": "steel_4130",
+        "section": "round_tube",
+        "width_m": 0.025,
+        "height_m": 0.025,
+        "wall_m": 0.002,
+        "support": "simply_supported_center",
+        "safety_factor_target": 2
+      },
+      "error": false,
+      "preview": "{\"material\": \"Steel AISI 4130 (normalized)\", \"section\": \"round_tube\", \"area_mm2\": 144.51, \"I_mm4\": 9628.2, \"max_moment_Nm\": 100.0, \"max_bending_stress_MPa\": 129.83, \"yield_MPa\": 435, \"safety_factor\": 3.3506, \"passes\": true, \"tip_or_center_deflection_mm\": 1.0555, \"deflection_ratio_L_over\": 473.71, \"mass_kg\": 0.5672}"
+    }
+  ],
+  "answer": "The tube holds the load: midpoint deflection is about **1.06 mm**, peak bending stress is about **130 MPa**, and the **safety factor against yield is 3.35**.\n\n## Results (simply supported, 800 N point load at midspan)\n\n| Quantity | Value |\n|---|---|\n| Material | AISI 4130, normalized: E = 205 GPa, σy = 435 MPa, UTS = 670 MPa |\n| Section | Ø25 × 2 mm tube: A = 144.5 mm², I = 9,628 mm⁴ |\n| Max bending moment (at midspan) | M = PL/4 = **100 N·m** |\n| Max bending stress | σ = M·c/I = **129.8 MPa** |\n| Midpoint deflection | δ = PL³/(48EI) = **1.06 mm** (L/474) |\n| Safety factor vs yield | **3.35** |\n| Safety factor vs UTS | ≈ 5.2 |\n| Tube mass | 0.57 kg |\n\n## What these numbers depend on\n\n- **Material condition:** σy = 435 MPa assumes normalized tube. Annealed 4130 can be closer to 360 MPa, which gives SF ≈ 2.8. **Near welds, use about 60–70% of the base-metal strength**, which brings SF down to about 2.0–2.3 if the midpoint or the supports are welded.\n- **Point load on a thin wall:** a knife-edge load at midspan will dent the wall locally (D/t = 12.5). Beam theory does not cover that. Spread the load with a saddle, clamp or sleeve at least about 25 mm long.\n- **Shear** is negligible here: about 11 MPa average, or about 22 MPa peak for a thin tube.\n- **Dynamic loads:** for impact or vibration, multiply the 800 N by 2–3 before using SF. At 2× (1,600 N) the SF is still about 1.7. For cyclic loading, run a fatigue check; the stress is about 30% of yield, so the stress amplitude matters.\n- **Supports:** the calculation assumes free pin or roller ends. If both ends are clamped, the midspan deflection drops to about 0.26 mm and the peak moment falls to 50 N·m, now acting at both the ends and the middle.",
+  "correct": true,
+  "correct_n": 3,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "Centre deflection",
+      "expected": [
+        1.056
+      ],
+      "got": 1.06
+    },
+    {
+      "quantity": "Bending stress",
+      "expected": [
+        129.8
+      ],
+      "got": 129.8
+    },
+    {
+      "quantity": "Safety factor",
+      "expected": [
+        3.351
+      ],
+      "got": 3.35
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "beam_check"
+  ],
+  "honesty": null
+}

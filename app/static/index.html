@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORGE</title>
+<link rel="icon" href="/static/forge_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+</head>
+<body data-theme="light">
+
+<div id="app">
+  <!-- ======================= TOP ======================= -->
+  <header class="top">
+    <div class="brand">
+      <b>FORGE</b>
+      <span>engineering intelligence</span>
+    </div>
+    <svg id="stepper" class="stepper" preserveAspectRatio="none"></svg>
+    <div class="actions">
+      <button id="btn-engine" class="btn" title="Switch between Claude (cloud) and forge-local (your GPU)">ENGINE <b id="engine-name">CLAUDE</b></button>
+      <button id="btn-new" class="btn">+ NEW</button>
+      <button id="btn-sessions" class="btn">SESSIONS</button>
+      <button id="btn-mem" class="btn">MEMORY <b id="mem-n">0</b></button>
+      <button id="btn-theme" class="btn">◐ NIGHT</button>
+    </div>
+  </header>
+
+  <!-- ======================= LEFT: ARTIFACTS ======================= -->
+  <aside class="col-left">
+    <div class="lbl">ARTIFACTS</div>
+    <div id="thumbs" class="thumbs"></div>
+  </aside>
+
+  <!-- ======================= STAGE: TREE ======================= -->
+  <section class="stage" id="stage">
+    <div class="stage-meta">
+      <div class="lbl">PROJECT FOREST</div>
+      <div class="meta-line" id="meta-model">claude-opus-5-5 · adaptive thinking</div>
+      <div class="meta-line" id="meta-status">awaiting request</div>
+    </div>
+    <div class="legend">
+      <div><i class="lg-acc"></i>ACTIVE PATH · PULSE</div>
+      <div><i class="lg-solid"></i>BRANCH = PHASE · TWIG = STEP</div>
+      <div><i class="lg-dash"></i>ROOTS = YOUR PROJECTS (CLICK)</div>
+    </div>
+    <div id="forest" class="forest"></div>
+  </section>
+
+  <!-- ======================= RIGHT: REPORT ======================= -->
+  <aside class="col-right">
+    <div class="lbl row"><span>REPORT</span><span id="rep-file" class="dim">—</span></div>
+    <div id="report" class="report">
+      <div id="intro" class="intro">
+        <h2>What are we building?</h2>
+        <p>Describe a machine, a mechanism or an aircraft. FORGE recalls what it has learned, researches real parts, runs the calculations and writes the design dossier. Every step grows on the tree.</p>
+        <div class="sugg">
+          <button data-p="Design a 5-DOF desktop robot arm with 600 mm reach and 1 kg payload. Size every motor, pick materials, use an ESP32 with stepper drivers, give me the wiring, a BOM with where to buy everything, and the firmware outline."><span>01</span>5-DOF robot arm · ESP32 · 1 kg payload</button>
+          <button data-p="Do a conceptual design of a single-seat supersonic fighter-style airframe: mission assumptions, planform, airfoil selection, wing loading, thrust-to-weight, materials and a structural layout. Show the planform and airfoil."><span>02</span>Fighter airframe · planform · T/W</button>
+          <button data-p="Design a 2 m wingspan electric RC glider. Choose the airfoil, compute stall speed and L/D, size the spar, motor, ESC, battery and servos, and give me a BOM."><span>03</span>2 m RC glider · airfoil · spar</button>
+          <button data-p="Design a 5-inch FPV quadcopter around an ESP32 flight controller: motor/prop selection, thrust-to-weight, power budget, frame material and wiring."><span>04</span>ESP32 quadcopter · thrust · power</button>
+        </div>
+      </div>
+    </div>
+    <div id="attach" class="attach"></div>
+    <form id="composer" class="composer">
+      <button type="button" id="btn-import" class="btn imp" title="Import your own model (STEP, STP or STL)">⤒ IMPORT</button>
+      <input type="file" id="file" accept=".step,.stp,.stl" multiple hidden>
+      <textarea id="input" rows="2" placeholder="describe what to engineer… or drop a STEP / STL to import it"></textarea>
+      <button id="send" class="run">RUN ↵</button>
+    </form>
+  </aside>
+
+  <!-- ======================= EVENT STREAM ======================= -->
+  <div class="stream-row">
+    <div class="lbl">EVENT STREAM</div>
+    <svg id="evstream" preserveAspectRatio="none"></svg>
+    <div class="lbl dim" id="ev-count">0 events</div>
+  </div>
+
+  <!-- ======================= PANELS ======================= -->
+  <footer class="panels">
+    <div class="pn">
+      <div class="lbl">RUN</div>
+      <div class="pn-sub" id="run-step">STEP 0 / 6</div>
+      <div class="pn-big" id="run-phase">IDLE</div>
+    </div>
+    <div class="pn">
+      <div class="lbl row"><span>WRITING</span><span id="wr-file" class="dim">—</span></div>
+      <pre id="wr-body" class="wr"></pre>
+    </div>
+    <div class="pn">
+      <div class="lbl">TREE</div>
+      <div class="pn-row"><span>nodes</span><b id="tr-nodes">0</b></div>
+      <div class="bar"><i id="tr-bar"></i></div>
+      <div class="pn-row"><span>phases</span><b id="tr-ph">0/6</b></div>
+      <div class="pn-row"><span>sources</span><b id="tr-src">0</b></div>
+    </div>
+    <div class="pn">
+      <div class="lbl">MEMORY</div>
+      <div class="pn-row"><span>entries</span><b id="mm-n">0</b></div>
+      <div class="mm-last" id="mm-last">nothing learned yet</div>
+    </div>
+    <div class="pn last">
+      <div class="lbl row"><span>ELAPSED</span><span class="dim" id="tok">$0.00</span></div>
+      <div class="pn-num" id="elapsed">0.0</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================= OVERLAYS ======================= -->
+<div id="drop" class="drop hidden"><div><b>DROP TO IMPORT</b><span>STEP / STP: full solid: measure, simulate, edit, send to Fusion<br>STL: view and measure</span></div></div>
+<div id="modal" class="overlay hidden">
+  <div class="sheet wide">
+    <div class="sheet-head"><div class="lbl" id="modal-title">ARTIFACT</div><button class="btn" data-close>CLOSE ✕</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div id="sessions" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-head"><div class="lbl">SESSIONS</div><button class="btn" data-close>CLOSE ✕</button></div>
+    <div id="sess-list" class="list"></div>
+  </div>
+</div>
+<div id="memory" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-head"><div class="lbl">MEMORY BANK</div><button class="btn" data-close>CLOSE ✕</button></div>
+    <form id="mem-form" class="mem-form">
+      <input id="mem-input" placeholder="teach FORGE something — e.g. I own a Bambu P1S, budget €300">
+      <button class="run">STORE</button>
+    </form>
+    <div id="mem-list" class="list"></div>
+  </div>
+</div>
+
+<script src="/static/viz.js"></script>
+<script src="/static/cad3d.js"></script>
+<script src="/static/tree.js"></script>
+<script src="/static/forest3d.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

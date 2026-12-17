@@ -1,0 +1,16 @@
+[
+  {
+    "id": "af02e9b701",
+    "content": "Servo bus wiring: power_budget suggests 18 AWG silicone for 6 A continuous. Voltage drop is not reported by the tool, so compute it as I x 2L x R/m (copper at 20°C: 20 AWG 33.3, 18 AWG 20.95, 16 AWG 13.17, 14 AWG 8.28 mOhm/m). 6 A over 1 m one way: 18 AWG drops 0.25 V, 16 AWG drops 0.16 V. Recommend 16 AWG for servo buses because stall peaks are about 3x the average current.",
+    "category": "fact",
+    "tags": [
+      "wiring",
+      "servo",
+      "voltage drop",
+      "awg"
+    ],
+    "importance": 3,
+    "created": "2026-12-17 11:17",
+    "uses": 0
+  }
+]

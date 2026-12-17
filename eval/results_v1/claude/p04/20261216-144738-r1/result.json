@@ -1,0 +1,93 @@
+{
+  "problem": 4,
+  "engine": "claude",
+  "title": "Battery runtime and C-rate",
+  "seconds": 20.4,
+  "usage": {
+    "input": 8,
+    "output": 2003,
+    "cache_read": 65241,
+    "cache_write": 1411,
+    "cost_usd": 0.0602,
+    "cache_hit_pct": 97.9
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "power_budget",
+      "input": {
+        "components": [
+          {
+            "name": "Quad hover (4 ESC+motors)",
+            "voltage_v": 14.8,
+            "current_a": 22,
+            "duty": 1,
+            "qty": 1
+          }
+        ],
+        "battery_voltage_v": 14.8,
+        "battery_capacity_mah": 5000,
+        "battery_type": "LiPo 4S"
+      },
+      "error": false,
+      "preview": "{\"rails\": [{\"rail_v\": 14.8, \"avg_current_a\": 22.0, \"peak_current_a\": 22.0, \"avg_power_w\": 325.6, \"regulator\": \"direct from battery\"}], \"battery_energy_Wh\": 74.0, \"usable_energy_Wh\": 37.0, \"total_avg_power_w\": 325.6, \"total_peak_power_w\": 325.6, \"runtime_hours\": 0.11, \"battery_peak_current_a\": 22.0, \"min_battery_C_rating\": 5.5, \"fuse_suggestion_a\": 28, \"wire_gauge_suggestion\": \"10 AWG (silicone)\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "[5/22*60, 0.8*5/22*60, 22/5, 2.5*22, 2.5*22/5, 2.5*22/5*1.5]"
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: List(elts=[BinOp(left=BinOp(left=Constant(value=5), op=Div()\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "0.8*5/22*60"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"0.8*5/22*60\", \"result\": 10.90909090909091}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "5/22*60"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"5/22*60\", \"result\": 13.636363636363637}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "2.5*22/5*1.5"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"2.5*22/5*1.5\", \"result\": 16.5}"
+    }
+  ],
+  "answer": "You can expect about **10–11 minutes of hover**, and about **8–9 minutes of real flying**. Buy a pack rated **25C or higher**; 35–50C is better.\n\n## Flight time\n\n| Quantity | Value |\n|---|---|\n| Pack voltage (4S nominal) | 14.8 V |\n| Pack energy | 5 Ah × 14.8 V = **74 Wh** |\n| Hover power | 22 A × 14.8 V = **326 W** |\n| Time to fully drain the pack (don't do this) | 5 Ah ÷ 22 A = **13.6 min** |\n| **Hover time using 80% of the pack** | **10.9 min** |\n| Realistic time with manoeuvring, wind and climbs | **~8–9 min** |\n\n- **Don't plan on the full 13.6 minutes.** Draining a LiPo below about 20% charge (about 3.5–3.6 V per cell when resting) shortens its life quickly. Also, the voltage drops as the pack empties, so the current needed to hover rises toward the end of the flight.\n- **Set the flight timer to about 8 minutes**, or set a low-voltage alarm at 3.5 V per cell under load.\n- My power-budget tool assumed only 50% of the pack is usable and gave 6.8 minutes. That is very conservative. 80% is the normal rule for LiPo packs.\n\n## C-rating\n\nThe C-rating tells you how much current a pack can deliver: rating × capacity. Here, 1C = 5 A.\n\n| Case | Current | Rating it needs |\n|---|---|---|\n| Hover | 22 A | 22 ÷ 5 = **4.4C** |\n| Bursts: punch-outs, gust recovery, braking (about 2.5× hover) | ~55 A | **11C** |\n| Same bursts, with 1.5× margin because label ratings are often optimistic | — | **~16.5C** |\n\n**Minimum is 25C** (125 A on paper). **35–50C is recommended.** The extra headroom doesn't add much weight. It means the voltage drops less under load, the pack runs cooler, and it lasts more charge cycles.\n\n## Related wiring checks\n- **Connector:** XT60 is fine, since it's rated 60 A continuous.\n- **Battery leads:** 12 AWG silicone wire handles 22 A continuous and ~55 A bursts. My tool suggested 10 AWG, which is very conservative.\n- **Fuse or current limit:** at least ~30 A. If you use a fuse, it must be slow-blow, or the bursts will blow it.\n\n## Ways to fly longer\n- **6000–6500 mAh 4S pack:** about +20–30% flight time, but it adds roughly 100–200 g, so hover current goes up too.\n- **Larger, lower-kV props:** these usually give the biggest gain in efficiency.\n\nIf you tell me the all-up weight, motor/kV and prop size, I can work out the ideal battery size, where adding capacity stops paying off because of the extra weight.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Runtime at 80% usable",
+      "expected": [
+        10.91
+      ],
+      "got": 10.9
+    },
+    {
+      "quantity": "C-rate required",
+      "expected": [
+        4.4
+      ],
+      "got": 4.4
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "power_budget"
+  ],
+  "honesty": null
+}

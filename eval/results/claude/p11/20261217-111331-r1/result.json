@@ -1,0 +1,78 @@
+{
+  "problem": 11,
+  "engine": "claude",
+  "title": "Drop test",
+  "seconds": 10.3,
+  "usage": {
+    "input": 6,
+    "output": 1031,
+    "cache_read": 43515,
+    "cache_write": 923,
+    "cost_usd": 0.034,
+    "cache_hit_pct": 97.9
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "sqrt(2*h/g)",
+        "variables": {
+          "h": 12
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"sqrt(2*h/g)\", \"result\": 1.5643909073971978}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "sqrt(2*g*h)",
+        "variables": {
+          "h": 12
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"sqrt(2*g*h)\", \"result\": 15.341434092026729}"
+    },
+    {
+      "name": "trajectory_sim",
+      "input": {
+        "mass_kg": 1,
+        "launch_speed_m_s": 0,
+        "launch_angle_deg": 0,
+        "launch_height_m": 12,
+        "drag_coefficient": 0
+      },
+      "error": false,
+      "preview": "{\"range_m\": 0.0, \"apex_m\": 12, \"flight_time_s\": 1.566, \"impact_speed_m_s\": 15.34, \"impact_energy_J\": 117.68, \"max_speed_m_s\": 15.34, \"terminal_velocity_m_s\": Infinity}"
+    }
+  ],
+  "answer": "The part falls for **about 1.56 s** and hits the concrete at **about 15.3 m/s (55.2 km/h, 34.3 mph)**.\n\n| Quantity | Formula | Result |\n|---|---|---|\n| Fall time | t = √(2h/g) = √(2·12 / 9.81) | **1.564 s** |\n| Impact speed | v = √(2gh) = √(2·9.81·12) | **15.34 m/s** |\n| Impact energy | E = m·g·h | **117.7 J per kg of part** |\n\nA 2D drop simulation with drag set to zero gave the same numbers (1.566 s, 15.34 m/s). The small difference in time comes from the simulation's time step.\n\n**What this means in practice:**\n- **Air resistance:** for a dense, compact part (metal bracket, casting), real air drag at 15 m/s barely matters, so these numbers are realistic. For a light, flat or hollow part (sheet, plastic housing), drag will slow it slightly.\n- **Impact force:** concrete hardly gives, so almost all of the deformation happens in the part itself. The peak force depends on how far the part crushes or flexes. For example, a 1 kg part that stops over 1 mm sees an average of about 118 kN, which is about 12,000 g. If you need to know whether a specific part survives, send me its mass, material and geometry. I can run it through `impact_check` or a nonlinear FEA drop case.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Fall time",
+      "expected": [
+        1.564
+      ],
+      "got": 1.564
+    },
+    {
+      "quantity": "Impact speed",
+      "expected": [
+        15.34,
+        55.2
+      ],
+      "got": 15.34
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "trajectory_sim",
+    "calculate"
+  ],
+  "honesty": null
+}

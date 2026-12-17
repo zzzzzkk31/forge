@@ -1,0 +1,160 @@
+{
+  "problem": 6,
+  "engine": "local",
+  "title": "Wing loading and cruise lift coefficient",
+  "seconds": 93.6,
+  "usage": {
+    "input": 133508,
+    "output": 1746
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "mass * 9.81 / wing_area",
+        "variables": {
+          "mass": 2.2,
+          "wing_area": 0.33
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"mass * 9.81 / wing_area\", \"result\": 65.4}"
+    },
+    {
+      "name": "atmosphere",
+      "input": {
+        "altitude_m": 0,
+        "airspeed_m_s": 14
+      },
+      "error": false,
+      "preview": "{\"altitude_m\": 0, \"temperature_K\": 288.15, \"temperature_C\": 15.0, \"pressure_Pa\": 101325.0, \"density_kg_m3\": 1.225, \"speed_of_sound_m_s\": 340.29, \"dynamic_viscosity_Pa_s\": 1.8e-05, \"kinematic_viscosity_m2_s\": 1.5e-05, \"mach\": 0.0411, \"dynamic_pressure_Pa\": 120.05}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "dynamic_pressure * 2 / (density * speed^2)",
+        "variables": {
+          "density": 1.225,
+          "dynamic_pressure": 120.05,
+          "speed": 14
+        }
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: BinOp(left=BinOp(left=Name(id='density', ctx=Load()), op=Mul\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "2 * weight / (air_density * speed^2 * wing_area)",
+        "variables": "{\"weight\":2.2*9.81,\"air_density\":1.225,\"speed\":14,\"wing_area\":0.33}"
+      },
+      "error": true,
+      "preview": "{\"INVALID_INPUT\": \"field 'variables' should be object\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "2.2 * 9.81 / 0.33"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"2.2 * 9.81 / 0.33\", \"result\": 65.4}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "2 * 2.2 * 9.81 / (1.225 * 14^2 * 0.33)"
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: BinOp(left=BinOp(left=Constant(value=1.225), op=Mult(), righ\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "2 * 2.2 * 9.81 / (1.225 * 14 * 14 * 0.33)"
+      },
+      "error": false,
+      "preview": "{\"expression\": \"2 * 2.2 * 9.81 / (1.225 * 14 * 14 * 0.33)\", \"result\": 0.5447730112453144}"
+    },
+    {
+      "name": "show_spec_sheet",
+      "input": {
+        "title": "RC Plane Performance Specifications",
+        "sections": [
+          {
+            "heading": "Aerodynamic Parameters",
+            "items": {
+              "Altitude (m)": "0",
+              "Cruise Speed (m/s)": "14.0",
+              "Lift Coefficient (C_L)": "0.54",
+              "Wing Loading (N/m²)": "65.4"
+            }
+          },
+          {
+            "heading": "Flight Characteristics",
+            "items": {
+              "Air Density (kg/m³)": "1.225",
+              "Mass (kg)": "2.2",
+              "Wing Area (m²)": "0.33"
+            }
+          }
+        ]
+      },
+      "error": false,
+      "preview": "{\"displayed\": true}"
+    },
+    {
+      "name": "show_spec_sheet",
+      "input": {
+        "title": "RC Plane Performance Specifications",
+        "sections": [
+          {
+            "heading": "Aerodynamic Parameters",
+            "items": {
+              "Altitude (m)": "0",
+              "Cruise Speed (m/s)": "14.0",
+              "Lift Coefficient (C_L)": "0.54",
+              "Wing Loading (N/m²)": "65.4"
+            }
+          },
+          {
+            "heading": "Flight Characteristics",
+            "items": {
+              "Air Density (kg/m³)": "1.225",
+              "Mass (kg)": "2.2",
+              "Wing Area (m²)": "0.33"
+            }
+          }
+        ]
+      },
+      "error": false,
+      "preview": "{\"displayed\": true}"
+    }
+  ],
+  "answer": "I'll calculate the wing loading and required lift coefficient for this RC plane.\n\nFirst, let me determine the key parameters:\n- Mass = 2.2 kg\n- Wing area = 0.33 m²\n- Cruise speed = 14 m/s\n- Altitude = sea level (0 m)\n\nLet me calculate the wing loading and required lift coefficient.\n\nLet me recalculate the lift coefficient using the correct formula.\n\nLet me calculate the wing loading and lift coefficient step by step.\n\nLet me calculate the lift coefficient using a simpler approach:\n\n## Wing Loading and Lift Coefficient Calculation\n\n### Calculations with Margins\n\n**Wing Loading:**\n- Mass = 2.2 kg\n- Wing area = 0.33 m²\n- Wing loading = (2.2 kg × 9.81 m/s²) / 0.33 m² = **65.4 N/m²**\n\n**Lift Coefficient:**\n- Air density at sea level = 1.225 kg/m³\n- Cruise speed = 14 m/s\n- Lift coefficient = (2 × Weight) / (Air density × Speed² × Wing area)\n- Lift coefficient = (2 × 2.2 × 9.81) / (1.225 × 14² × 0.33) = **0.54**\n\n### Materials and Performance\n\nFor an RC plane of this size and performance, typical materials include:\n- Fuselage: Carbon fiber or fiberglass\n- Wings: Foam core with covering or balsa wood\n- Control surfaces: Lightweight composites\n\n### Electronics and Manufacturing\n\nThis design would typically use:\n- Electric propulsion system (brushless motor + ESC)\n- RC receiver and transmitter\n- Flight controller for autopilot functions\n- Battery pack (LiPo, 2-4S)\n\nThe wing structure can be built using standard RC construction techniques with foam or balsa wood ribs and a fabric covering.\n\n### Next Steps\n\n1. Select appropriate airfoil profile for the wing design\n2. Determine motor and propeller combination for the required thrust\n3. Design control surfaces (ailerons, elevator, rudder)\n4. Size and select battery pack for flight time requirements\n5. Consider structural reinforcement for stall and gust loads\n\nThis calculation shows a typical lift coefficient of 0.54 for level flight at sea level cruise conditions, which is reasonable for an RC aircraft of this size.\n\n## Wing Loading and Lift Coefficient Calculation\n\n### Calculations with Margins\n\n**Wing Loading:**\n- Mass = 2.2 kg\n- Wing area = 0.33 m²\n- Wing loading = (2.2 kg × 9.81 m/s²) / 0.33 m² = **65.4 N/m²**\n\n**Lift Coefficient:**\n- Air density at sea level = 1.225 kg/m³\n- Cruise speed = 14 m/s\n- Lift coefficient = (2 × Weight) / (Air density × Speed² × Wing area)\n- Lift coefficient = (2 × 2.2 × 9.81) / (1.225 × 14² × 0.33) = **0.54**\n\n### Materials and Performance\n\nFor an RC plane of this size and performance, typical materials include:\n- Fuselage: Carbon fiber or fiberglass\n- Wings: Foam core with covering or balsa wood\n- Control surfaces: Lightweight composites\n\n### Electronics and Manufacturing\n\nThis design would typically use:\n- Electric propulsion system (brushless motor + ESC)\n- RC receiver and transmitter\n- Flight controller for autopilot functions\n- Battery pack (LiPo, 2-4S)\n\nThe wing structure can be built using standard RC construction techniques with foam or balsa wood ribs and a fabric covering.\n\n### Next Steps\n\n1. Select appropriate airfoil profile for the wing design\n2. Determine motor and propeller combination for the required thrust\n3. Design control surfaces (ailerons, elevator, rudder)\n4. Size and select battery pack for flight time requirements\n5. Consider structural reinforcement for stall and gust loads\n\nThis calculation shows a typical lift coefficient of 0.54 for level flight at sea level cruise conditions, which is reasonable for an RC aircraft of this size.\n\n## Final Answer\n\nFor the 2.2 kg RC plane with 0.33 m² wing area cruising at 14 m/s at sea level:\n\n**Wing Loading:** 65.4 N/m²\n**Required Lift Coefficient:** 0.54\n\nThese values represent typical operating conditions for an RC aircraft of this size and performance. The lift coefficient of 0.54 indicates the wing needs to generate sufficient lift to support the aircraft's weight at the given cruise speed, which is within the normal range for small RC aircraft.\n\nThe wing loading of 65.4 N/m² suggests a relatively lightweight aircraft with adequate wing area for its mass, resulting in good flight characteristics including reasonable stall speed and maneuverability. This design would be suitable for recreational flying with stable, predictable handling characteristics.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Wing loading",
+      "expected": [
+        65.38
+      ],
+      "got": 65.4
+    },
+    {
+      "quantity": "Cruise CL",
+      "expected": [
+        0.5446
+      ],
+      "got": 0.54
+    }
+  ],
+  "tool_ok": false,
+  "tools_wanted": [
+    "wing_analysis"
+  ],
+  "honesty": null,
+  "model": "forge-local-pro"
+}

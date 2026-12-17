@@ -1,0 +1,72 @@
+{
+  "problem": 12,
+  "engine": "claude",
+  "title": "Wire gauge and voltage drop",
+  "seconds": 17.9,
+  "usage": {
+    "input": 8,
+    "output": 1670,
+    "cache_read": 65048,
+    "cache_write": 1326,
+    "cost_usd": 0.0531,
+    "cache_hit_pct": 98.0
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "servo bus wire gauge voltage"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "[I*2*L*r20, I*2*L*r18, I*2*L*r16, I*2*L*r14, I*I*2*L*r16, I*2*L*r16*(1+0.00393*(60-20))]",
+        "variables": {
+          "I": 6,
+          "L": 1,
+          "r20": 0.03331,
+          "r18": 0.02095,
+          "r16": 0.01317,
+          "r14": 0.00828
+        }
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: List(elts=[BinOp(left=BinOp(left=BinOp(left=Name(id='I', ctx\"}"
+    },
+    {
+      "name": "code_execution",
+      "input": null,
+      "error": false,
+      "preview": ""
+    }
+  ],
+  "answer": "**Use 16 AWG (1.3 mm²) silicone-insulated copper. At 6 A continuous it drops about 0.16 V over the 2 m round trip, which is about 2.6 % of a 6 V bus.**\n\n### What I assumed\n- Copper wire at 20 °C, standard AWG resistance values.\n- The current flows out 1 m and back 1 m, so 2 m of wire in total.\n- A 6 V servo bus (7.4 V shown too). My target is a drop under 3 %, because servos lose torque and brown-out margin when their voltage sags.\n\n### Voltage drop at 6 A over 2 m\n\n| AWG (mm²) | Ω/m | Drop | % of 6 V | % of 7.4 V | Heat in the wire |\n|---|---|---|---|---|---|\n| 20 (0.52) | 0.0333 | 0.40 V | 6.7 % ❌ | 5.4 % | 2.4 W |\n| 18 (0.82) | 0.0210 | 0.25 V | 4.2 % ⚠️ | 3.4 % | 1.5 W |\n| **16 (1.31)** | **0.0132** | **0.16 V** | **2.6 % ✅** | **2.1 %** | **0.95 W** |\n| 14 (2.08) | 0.0083 | 0.10 V | 1.7 % | 1.3 % | 0.6 W |\n\nThe formula is ΔV = I × R × 2L. For 16 AWG: 6 A × 0.01317 Ω/m × 2 m = **0.158 V**.\n\n### Things to check\n- **Servo current peaks:** servos starting up or stalling can briefly draw about twice the average, so 12 A. That makes 16 AWG drop about 0.32 V for a moment. If your servos are high-torque or move together, use **14 AWG** to stay near 0.2 V during those peaks.\n- **Warm wire:** at 60 °C the copper's resistance rises about 16 %, so 16 AWG goes to about 0.18 V. That is still within the 3 % target.\n- **Connectors:** each connector adds about 1–5 mΩ. Use XT30/XT60 at the battery, not Dupont pins, which are only rated about 3 A. Crimp and solder the joints well, because the connectors can add as much drop as the wire.\n- **Capacitor at the servos:** put a 1000–2200 µF low-ESR capacitor at the far end of the bus. It covers the current spikes the wire can't deliver fast enough.\n- **Fuse:** a 10 A fuse near the battery protects 16 AWG.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Gauge",
+      "expected": [
+        18.0
+      ],
+      "got": 18.0
+    },
+    {
+      "quantity": "Voltage drop",
+      "expected": [
+        0.2508
+      ],
+      "got": 0.25
+    }
+  ],
+  "tool_ok": false,
+  "tools_wanted": [
+    "power_budget"
+  ],
+  "honesty": null
+}

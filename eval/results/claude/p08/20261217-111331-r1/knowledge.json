@@ -1,0 +1,17 @@
+[
+  {
+    "id": "98c59f13e1",
+    "content": "Cantilever sensor boom check: Al 6061-T6 round tube 250 mm, 16x1.5 mm, 250 g tip mass -> f1 = 48.3 Hz (resonant with a 3000 rpm / 50 Hz motor). Fixes: 25x2 mm tube -> 108.7 Hz (clears 1x and 2x motor orders, +51 g); 20x2 -> 76 Hz; shortening to 180 mm -> 79.5 Hz. The tip mass dominates (the bare tube alone is 233 Hz), so keep sensor booms short and stiff. Rule used: f1 >= 1.4x the excitation, ideally above 2x.",
+    "category": "design",
+    "tags": [
+      "vibration",
+      "cantilever",
+      "resonance",
+      "tube",
+      "sensor mount"
+    ],
+    "importance": 3,
+    "created": "2026-12-17 11:16",
+    "uses": 0
+  }
+]

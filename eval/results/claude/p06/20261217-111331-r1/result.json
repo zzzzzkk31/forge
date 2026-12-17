@@ -1,0 +1,64 @@
+{
+  "problem": 6,
+  "engine": "claude",
+  "title": "Wing loading and cruise lift coefficient",
+  "seconds": 11.8,
+  "usage": {
+    "input": 6,
+    "output": 1218,
+    "cache_read": 43538,
+    "cache_write": 1184,
+    "cost_usd": 0.039,
+    "cache_hit_pct": 97.3
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "RC plane wing loading"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "wing_analysis",
+      "input": {
+        "span_m": 1.5,
+        "root_chord_m": 0.22,
+        "tip_chord_m": 0.22,
+        "sweep_le_deg": 0,
+        "mass_kg": 2.2,
+        "cruise_speed_m_s": 14,
+        "altitude_m": 0
+      },
+      "error": false,
+      "preview": "{\"wing_area_m2\": 0.33, \"aspect_ratio\": 6.8182, \"taper_ratio\": 1.0, \"mac_m\": 0.22, \"mac_spanwise_y_m\": 0.375, \"mac_le_x_m\": 0.0, \"aero_center_x_from_root_le_m\": 0.055, \"sweep_le_deg\": 0, \"sweep_c4_deg\": 0.0, \"sweep_c2_deg\": 0.0, \"mach\": 0.0411, \"dynamic_pressure_Pa\": 120.05, \"air_density\": 1.225, \"CL_alpha_per_rad_3D\": 4.7077, \"CL_alpha_per_deg_3D\": 0.0822, \"oswald_e\": 0.8445, \"induced_drag_factor_"
+    }
+  ],
+  "answer": "## Answer\n\n| Quantity | Value |\n|---|---|\n| **Wing loading** | **65.4 N/m² = 6.67 kg/m² (≈ 21.8 oz/ft²)** |\n| **Lift coefficient needed for level flight at 14 m/s** | **C_L ≈ 0.54** |\n\n## How it works out\n- **Weight:** W = 2.2 kg × 9.81 = 21.6 N\n- **Dynamic pressure at sea level (ρ = 1.225 kg/m³):** q = ½ρV² = 120.0 Pa\n- **Lift coefficient:** C_L = W / (q·S) = 21.6 / (120.0 × 0.33) = **0.545**\n\n## What it means\n- **Wing loading:** 6.7 kg/m² is moderate. That's typical of a sport or trainer model. It flies calmly but still handles some wind.\n- **Lift coefficient:** 0.54 is comfortable for a cambered airfoil such as the Clark‑Y or NACA 2412. It uses well under half of the typical maximum C_L of about 1.2–1.4, so you have a good margin at cruise.\n- **Stall margin:** If the maximum C_L is about 1.2, the plane stalls at about 9.2 m/s. Cruise at 14 m/s is about 1.5 times stall speed, which is a sensible margin.\n\n## Estimates that depend on wing shape\nThe wing loading and C_L above come only from mass, area, speed and air density, so they are exact for your numbers. The figures below also depend on the wing's shape. I assumed a straight, untapered wing 1.5 m wide and 0.22 m deep (aspect ratio 6.8) and a typical drag allowance, so treat them as rough:\n- Angle of attack at cruise ≈ 6.6°\n- Lift-to-drag ratio ≈ 13\n- Drag ≈ 1.6 N\n\nIf you send the real span, chord and airfoil, I can run an airfoil analysis (XFOIL) and a full-wing analysis (vortex-lattice) to get the real trim angle, stall speed and drag.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Wing loading",
+      "expected": [
+        65.38
+      ],
+      "got": 65.4
+    },
+    {
+      "quantity": "Cruise CL",
+      "expected": [
+        0.5446
+      ],
+      "got": 0.545
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "wing_analysis"
+  ],
+  "honesty": null
+}

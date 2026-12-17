@@ -1,0 +1,106 @@
+{
+  "problem": 9,
+  "engine": "claude",
+  "title": "Heatsink sizing",
+  "seconds": 18.1,
+  "usage": {
+    "input": 10,
+    "output": 1602,
+    "cache_read": 88578,
+    "cache_write": 1364,
+    "cost_usd": 0.0566,
+    "cache_hit_pct": 98.5
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "thermal_calc",
+      "input": {
+        "power_W": 25,
+        "surface_area_cm2": 120,
+        "h_W_m2K": 12,
+        "ambient_C": 22,
+        "emissivity": 0
+      },
+      "error": false,
+      "preview": "{\"surface_temp_C\": 195.61, \"temp_rise_K\": 173.61, \"convection_W\": 25.0, \"radiation_W\": 0.0, \"convection_only_temp_C\": 195.61}"
+    },
+    {
+      "name": "recall",
+      "input": {
+        "query": "thermal motor driver heatsink"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "[P/(h*(Tmax-Ta))*1e4, Ta + P/(hf*A)]",
+        "variables": {
+          "P": 25,
+          "h": 12,
+          "Tmax": 60,
+          "Ta": 22,
+          "hf": 50,
+          "A": 0.012
+        }
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: List(elts=[BinOp(left=BinOp(left=Name(id='P', ctx=Load()), o\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "P/(h*(Tmax-Ta))*1e4",
+        "variables": {
+          "P": 25,
+          "h": 12,
+          "Tmax": 60,
+          "Ta": 22
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"P/(h*(Tmax-Ta))*1e4\", \"result\": 548.2456140350877}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "Ta + P/(hf*A)",
+        "variables": {
+          "P": 25,
+          "Ta": 22,
+          "hf": 50,
+          "A": 0.012
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"Ta + P/(hf*A)\", \"result\": 63.66666666666667}"
+    }
+  ],
+  "answer": "## The plate reaches about 196 °C\n\n| Quantity | Value |\n|---|---|\n| Heat to get rid of, P | 25 W |\n| Plate area, A | 120 cm² = 0.012 m² |\n| Convection coefficient, h | 12 W/m²K |\n| Temperature rise, ΔT = P / (h·A) | **173.6 K** |\n| **Surface temperature** | **22 + 173.6 ≈ 195.6 °C** |\n\nAll 25 W leaves by convection, because radiation is set to zero. I've treated the 120 cm² as the whole area that sheds heat to the air. If only one face of the plate is exposed, the 120 cm² is already that face. If it's a plate with two exposed faces of 120 cm² each, the area doubles and the rise halves to about 87 K, which puts the surface near 109 °C.\n\n### This is too hot\nMost driver ICs and MOSFETs are rated for a maximum junction temperature of 125–150 °C. The junction also sits hotter than the plate, because heat has to cross the case and the thermal pad to get there. A plate at 196 °C would make the driver shut down from overheating or fail. PLA, PETG and most PCB mounting parts near it would also soften.\n\n### How to fix it\n- **Make the area bigger.** For a surface of 60 °C in still air (h = 12), you need about **548 cm²** of area that sheds heat. That is around 4.6 times what you have now, so use a finned heatsink rather than a flat plate.\n- **Add a fan.** At h ≈ 50 W/m²K, the same 120 cm² plate settles at about **64 °C**.\n- **Count radiation.** A black-anodised surface (ε ≈ 0.85–0.9) gets rid of a useful extra amount of heat at these temperatures. Ignoring it, as this question does, gives a cautious, worst-case answer.\n\n### Limits of this estimate\nIt treats the plate as one uniform temperature. A real plate is hotter right under the driver, so the hotspot will be above the average figure. If you have the plate geometry, I can run a thermal FEA (`fea_thermal`) to find the real hotspot.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Temperature rise",
+      "expected": [
+        173.6
+      ],
+      "got": 173.6
+    },
+    {
+      "quantity": "Surface temperature",
+      "expected": [
+        195.6
+      ],
+      "got": 195.6
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "thermal_calc"
+  ],
+  "honesty": null
+}

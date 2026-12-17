@@ -1,0 +1,18 @@
+[
+  {
+    "id": "16f87934da",
+    "content": "Low-power ESP32 node parts (prices checked): DFRobot FireBeetle 2 ESP32-E DFR0654 $8.90 ($9.90 with headers, DFR0654-F). Its deep sleep is ~520 µA until you cut the 'Low Power' pad (WS2812 LED supply), then ~11.6 µA (measured by lucidar.me). It has a 1M/1M VBAT divider on A2 and a PH2.0 LiPo jack. SparkFun BME280 Qwiic SEN-15440 $16.95 (3.3 V only, no LDO). Adafruit MG90D servo PID1143 $9.95. Pololu U3V40F5 5V boost $9.95. Adafruit 2500 mAh LiPo PID328 $14.95. To get ~0 µA from a servo rail while sleeping, use a P-FET high-side switch (AO3401A plus a 2N7002 gate driver) in front of the boost. A boost converter's EN pin alone still passes Vin through to the output.",
+    "category": "part",
+    "tags": [
+      "esp32",
+      "low-power",
+      "bme280",
+      "servo",
+      "battery",
+      "bom"
+    ],
+    "importance": 4,
+    "created": "2026-12-16 14:55",
+    "uses": 0
+  }
+]

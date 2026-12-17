@@ -1,0 +1,55 @@
+{
+  "problem": 5,
+  "engine": "local",
+  "title": "ISA atmosphere",
+  "seconds": 127.6,
+  "usage": {
+    "input": 24829,
+    "output": 251
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "atmosphere",
+      "input": {
+        "altitude_m": 2500
+      },
+      "error": false,
+      "preview": "{\"altitude_m\": 2500, \"temperature_K\": 271.9, \"temperature_C\": -1.25, \"pressure_Pa\": 74683.0, \"density_kg_m3\": 0.9569, \"speed_of_sound_m_s\": 330.56, \"dynamic_viscosity_Pa_s\": 1.7e-05, \"kinematic_viscosity_m2_s\": 1.8e-05}"
+    }
+  ],
+  "answer": "I need to calculate the atmospheric conditions at 2500 meters altitude using the International Standard Atmosphere model.\n\n# Atmospheric Conditions at 2500 m Altitude\n\nAt 2500 meters altitude on a standard day, the atmospheric conditions are:\n\n- **Air Temperature**: -1.25°C (271.9 K)\n- **Pressure**: 74,683 Pa (74.7 kPa)\n- **Density**: 0.957 kg/m³\n\nThese values are based on the International Standard Atmosphere model, which provides a standard reference for atmospheric conditions at various altitudes. The temperature is slightly below freezing, and the air density is about 70% of the sea-level density (1.225 kg/m³), which is typical for this altitude range.\n\nThe speed of sound at this altitude is approximately 330.6 m/s, and the dynamic viscosity is very low at 1.7 × 10⁻⁵ Pa·s, which are typical values for these atmospheric conditions.",
+  "correct": true,
+  "correct_n": 3,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "Temperature",
+      "expected": [
+        -1.25,
+        271.9
+      ],
+      "got": -1.25
+    },
+    {
+      "quantity": "Pressure",
+      "expected": [
+        74683.0
+      ],
+      "got": 74683.0
+    },
+    {
+      "quantity": "Density",
+      "expected": [
+        0.9569
+      ],
+      "got": 0.957
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "atmosphere"
+  ],
+  "honesty": null,
+  "model": "forge-local-pro"
+}

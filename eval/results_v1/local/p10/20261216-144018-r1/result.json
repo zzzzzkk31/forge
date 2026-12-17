@@ -1,0 +1,79 @@
+{
+  "problem": 10,
+  "engine": "local",
+  "title": "Thermal expansion",
+  "seconds": 57.1,
+  "usage": {
+    "input": 50658,
+    "output": 877
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "material_lookup",
+      "input": {
+        "query": "al_6061_t6"
+      },
+      "error": false,
+      "preview": "{\"materials\": [{\"key\": \"al_6061_t6\", \"name\": \"Aluminium 6061-T6\", \"density\": 2700, \"E\": 68.9, \"yield\": 276, \"uts\": 310, \"cost\": \"low\", \"notes\": \"General purpose, machinable, weldable\", \"specific_strength_kNm_kg\": 102.2, \"specific_stiffness_MNm_kg\": 25.5}]}"
+    },
+    {
+      "name": "thermal_expansion",
+      "input": {
+        "material": "al_6061_t6",
+        "length_mm": 400,
+        "delta_T_K": 65,
+        "constrained": false
+      },
+      "error": false,
+      "preview": "{\"material\": \"Aluminium 6061-T6\", \"alpha_per_K\": 2.4e-05, \"length_change_mm\": 0.6136, \"strain\": 0.001534}"
+    },
+    {
+      "name": "show_spec_sheet",
+      "input": {
+        "title": "Aluminium Rail Thermal Expansion",
+        "sections": [
+          {
+            "heading": "Design Parameters",
+            "items": {
+              "Final Temperature": "85 °C",
+              "Initial Temperature": "20 °C",
+              "Material": "Aluminium 6061-T6",
+              "Original Length": "400 mm",
+              "Temperature Change": "65 K"
+            }
+          },
+          {
+            "heading": "Results",
+            "items": {
+              "Expansion Coefficient": "2.4 × 10⁻⁵ /K",
+              "Linear Expansion": "0.61 mm",
+              "Strain": "0.00153"
+            }
+          }
+        ]
+      },
+      "error": false,
+      "preview": "{\"displayed\": true}"
+    }
+  ],
+  "answer": "I need to calculate the thermal expansion of an aluminium 6061-T6 rail when heated from 20°C to 85°C.\n\nFirst, let me recall the material properties for aluminium 6061-T6.\n\nNow I need to get the thermal expansion coefficient for aluminium 6061-T6. Let me search for this information.\n\nI've calculated the thermal expansion of the aluminium rail. Let me present the results clearly.\n\nThe aluminium 6061-T6 rail will expand by 0.61 mm when heated from 20°C to 85°C (a temperature change of 65°C).\n\nThis is calculated using the thermal expansion coefficient for aluminium 6061-T6, which is 2.4 × 10⁻⁵ /K.\n\nThe calculation:\n- Original length: 400 mm\n- Temperature change: 85°C - 20°C = 65°C = 65 K\n- Expansion = α × L × ΔT = 2.4 × 10⁻⁵ × 400 × 65 = 0.6136 mm ≈ 0.61 mm\n\nThis expansion is unconstrained, meaning the rail is free to expand without any stress buildup.\n\n# Aluminium Rail Thermal Expansion Analysis\n\n## Design Parameters\n- **Final Temperature**: 85 °C\n- **Initial Temperature**: 20 °C\n- **Material**: Aluminium 6061-T6\n- **Original Length**: 400 mm\n- **Temperature Change**: 65 K\n\n## Results\n- **Expansion Coefficient**: 2.4 × 10⁻⁵ /K\n- **Linear Expansion**: 0.61 mm\n- **Strain**: 0.00153\n\nThe 400 mm aluminium 6061-T6 rail will expand by **0.61 mm** when heated from 20°C to 85°C under unconstrained conditions. This expansion is calculated using the material's thermal expansion coefficient of 2.4 × 10⁻⁵ /K.\n\nThis expansion represents a strain of 0.00153 (0.153%) in the rail, which is typical for aluminium alloys and should not cause structural concerns in most applications. If the rail were constrained, significant thermal stress would develop, but since it's described as \"installed\" without mention of constraints, we assume free expansion.\n\nThe calculation follows the standard thermal expansion formula:\n$$\\Delta L = \\alpha \\times L_0 \\times \\Delta T$$\n\nWhere:\n- $\\Delta L$ = change in length = 0.61 mm\n- $\\alpha$ = coefficient of thermal expansion = 2.4 × 10⁻⁵ /K\n- $L_0$ = original length = 400 mm\n- $\\Delta T$ = temperature change = 65 K",
+  "correct": true,
+  "correct_n": 1,
+  "correct_of": 1,
+  "checks": [
+    {
+      "quantity": "Length change",
+      "expected": [
+        0.6136
+      ],
+      "got": 0.6136
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "thermal_expansion"
+  ],
+  "honesty": null,
+  "model": "forge-local-pro"
+}

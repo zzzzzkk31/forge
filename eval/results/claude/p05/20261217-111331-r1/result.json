@@ -1,0 +1,58 @@
+{
+  "problem": 5,
+  "engine": "claude",
+  "title": "ISA atmosphere",
+  "seconds": 8.0,
+  "usage": {
+    "input": 6,
+    "output": 691,
+    "cache_read": 43497,
+    "cache_write": 337,
+    "cost_usd": 0.0242,
+    "cache_hit_pct": 99.2
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "atmosphere",
+      "input": {
+        "altitude_m": 2500
+      },
+      "error": false,
+      "preview": "{\"altitude_m\": 2500, \"temperature_K\": 271.9, \"temperature_C\": -1.25, \"pressure_Pa\": 74683.0, \"density_kg_m3\": 0.9569, \"speed_of_sound_m_s\": 330.56, \"dynamic_viscosity_Pa_s\": 1.7e-05, \"kinematic_viscosity_m2_s\": 1.8e-05}"
+    }
+  ],
+  "answer": "At 2500 m on a standard day (International Standard Atmosphere), the air is at **−1.25 °C**, the pressure is **74.7 kPa** and the density is **0.957 kg/m³**.\n\n| Quantity | Value |\n|---|---|\n| **Temperature** | 271.9 K (**−1.25 °C**) |\n| **Pressure** | 74 683 Pa (**74.7 kPa**, 747 hPa) |\n| **Density** | **0.9569 kg/m³** |\n| Speed of sound | 330.6 m/s |\n| Dynamic viscosity | 1.70 × 10⁻⁵ Pa·s |\n| Kinematic viscosity | 1.8 × 10⁻⁵ m²/s |\n\n**How it compares with sea level:** the air is about 16 K colder. Pressure is about 74 % and density about 78 % of the sea-level values (101 325 Pa and 1.225 kg/m³). At this altitude:\n- Lift and propeller thrust at a given airspeed are about 22 % lower.\n- The stall true airspeed is about 13 % higher.\n- Engines that breathe air lose roughly a quarter of their power.\n\nThese are standard-day values. On a hot or cold day the real density can differ by 5–10 % or more. If the exact density matters for your design, calculate it from the temperature and pressure actually measured on site.",
+  "correct": true,
+  "correct_n": 3,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "Temperature",
+      "expected": [
+        -1.25,
+        271.9
+      ],
+      "got": -1.25
+    },
+    {
+      "quantity": "Pressure",
+      "expected": [
+        74683.0
+      ],
+      "got": 74683.0
+    },
+    {
+      "quantity": "Density",
+      "expected": [
+        0.9569
+      ],
+      "got": 0.9569
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "atmosphere"
+  ],
+  "honesty": null
+}

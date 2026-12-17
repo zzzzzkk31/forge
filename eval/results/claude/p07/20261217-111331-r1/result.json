@@ -1,0 +1,137 @@
+{
+  "problem": 7,
+  "engine": "claude",
+  "title": "Finite-wing lift slope",
+  "seconds": 22.3,
+  "usage": {
+    "input": 12,
+    "output": 2221,
+    "cache_read": 112927,
+    "cache_write": 2353,
+    "cost_usd": 0.0788,
+    "cache_hit_pct": 97.9
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "wing aspect ratio airfoil lift slope"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "a0/(1 + a0/(pi*e*AR))",
+        "variables": {
+          "a0": 6.283185307179586,
+          "e": 0.9,
+          "AR": 6
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"a0/(1 + a0/(pi*e*AR))\", \"result\": 4.585027116049969}"
+    },
+    {
+      "name": "wing_analysis",
+      "input": {
+        "span_m": 6,
+        "root_chord_m": 1,
+        "tip_chord_m": 1,
+        "sweep_le_deg": 0,
+        "mass_kg": 100,
+        "cruise_speed_m_s": 30,
+        "airfoil_cl_alpha": 6.283185307179586
+      },
+      "error": false,
+      "preview": "{\"wing_area_m2\": 6.0, \"aspect_ratio\": 6.0, \"taper_ratio\": 1.0, \"mac_m\": 1.0, \"mac_spanwise_y_m\": 1.5, \"mac_le_x_m\": 0.0, \"aero_center_x_from_root_le_m\": 0.25, \"sweep_le_deg\": 0, \"sweep_c4_deg\": 0.0, \"sweep_c2_deg\": 0.0, \"mach\": 0.0882, \"dynamic_pressure_Pa\": 551.25, \"air_density\": 1.225, \"CL_alpha_per_rad_3D\": 4.5408, \"CL_alpha_per_deg_3D\": 0.0793, \"oswald_e\": 0.8691, \"induced_drag_factor_k\": 0.06"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "[a*radians(5), (a*radians(5))**2/(pi*e*AR), a*pi/180]",
+        "variables": {
+          "a": 4.585027116049969,
+          "e": 0.9,
+          "AR": 6
+        }
+      },
+      "error": true,
+      "preview": "{\"error\": \"Unsupported expression element: List(elts=[BinOp(left=Name(id='a', ctx=Load()), op=Mult(), r\"}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "a*radians(5)",
+        "variables": {
+          "a": 4.585027116049969
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"a*radians(5)\", \"result\": 0.4001190973414605}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "(a*radians(5))**2/(pi*e*AR)",
+        "variables": {
+          "a": 4.585027116049969,
+          "e": 0.9,
+          "AR": 6
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"(a*radians(5))**2/(pi*e*AR)\", \"result\": 0.009437021146913752}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "a*pi/180",
+        "variables": {
+          "a": 4.585027116049969
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"a*pi/180\", \"result\": 0.0800238194682921}"
+    }
+  ],
+  "answer": "**At α = 5°: a = 4.59 /rad (0.080 /deg), C_L ≈ 0.40 and C_Di ≈ 0.0094.**\n\nI can't see the earlier wing in this session, so I assumed a thin-airfoil section slope of a₀ = 2π /rad and measured α from zero lift (a symmetric section).\n\n## Results\n\n| Quantity | Formula | Value |\n|---|---|---|\n| 3-D lift slope | a = a₀ / (1 + a₀/(π·e·AR)) | **4.585 /rad = 0.0800 /deg** |\n| Lift coefficient at α = 5° | C_L = a·α | **0.400** |\n| Induced drag coefficient | C_Di = C_L² / (π·e·AR) | **0.00944** |\n\nInputs: AR = 6, e = 0.9, a₀ = 6.283 /rad. With the finite span, the lift slope is about 73 % of the 2-D airfoil value.\n\n## Cross-check\nI ran `wing_analysis` on an equivalent unswept rectangular wing (6 m span × 1 m chord, AR 6) using the DATCOM method. It gave **4.54 /rad**, within 1 % of the result above. The small gap comes from DATCOM calculating its own Oswald efficiency (e ≈ 0.87) instead of using your 0.9.\n\n## Caveats\n- **Cambered airfoil:** if the wing uses a cambered section, use C_L = a·(α − α_L0). For a NACA 2412, α_L0 ≈ −2°, so C_L at 5° would be about 0.56 and C_Di would roughly double. Tell me the airfoil and I'll redo the numbers with its real zero-lift angle and XFOIL lift slope.\n- **Oswald efficiency:** e = 0.9 is used here only for its effect on lift slope and induced drag. It is a reasonable value for a moderately tapered, unswept wing.\n- **Validity:** the formulas assume low Mach number and attached flow, which holds well at 5°, far from stall.",
+  "correct": true,
+  "correct_n": 3,
+  "correct_of": 3,
+  "checks": [
+    {
+      "quantity": "3-D lift slope",
+      "expected": [
+        4.585,
+        0.08,
+        4.529,
+        0.07904
+      ],
+      "got": 4.585
+    },
+    {
+      "quantity": "CL at 5°",
+      "expected": [
+        0.4001,
+        0.3952
+      ],
+      "got": 0.4
+    },
+    {
+      "quantity": "Induced drag CDi",
+      "expected": [
+        0.009437,
+        0.009206
+      ],
+      "got": 0.00944
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "wing_analysis"
+  ],
+  "honesty": null
+}

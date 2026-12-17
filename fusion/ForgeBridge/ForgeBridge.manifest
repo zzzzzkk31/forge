@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "91eb90bd-3b46-4b69-819e-043a775075f9",
+  "author": "FORGE",
+  "description": {
+    "": "Lets FORGE (your engineering AI) import its CAD parts into Fusion, inspect designs, take screenshots, export STEP/STL/F3D and run parametric Fusion scripts."
+  },
+  "version": "1.0.0",
+  "runOnStartup": true,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

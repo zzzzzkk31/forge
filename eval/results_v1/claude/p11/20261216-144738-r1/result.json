@@ -1,0 +1,66 @@
+{
+  "problem": 11,
+  "engine": "claude",
+  "title": "Drop test",
+  "seconds": 8.3,
+  "usage": {
+    "input": 6,
+    "output": 760,
+    "cache_read": 42859,
+    "cache_write": 498,
+    "cost_usd": 0.0263,
+    "cache_hit_pct": 98.8
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "sqrt(2*h/g)",
+        "variables": {
+          "h": 12
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"sqrt(2*h/g)\", \"result\": 1.5643909073971978}"
+    },
+    {
+      "name": "calculate",
+      "input": {
+        "expression": "sqrt(2*g*h)",
+        "variables": {
+          "h": 12
+        }
+      },
+      "error": false,
+      "preview": "{\"expression\": \"sqrt(2*g*h)\", \"result\": 15.341434092026729}"
+    }
+  ],
+  "answer": "The part falls for about **1.56 s** and hits the concrete at about **15.3 m/s**.\n\n## Result (free fall, no air resistance, g = 9.81 m/s²)\n\n| Quantity | Formula | Value |\n|---|---|---|\n| Fall time | t = √(2h/g) = √(2·12 / 9.81) | **1.56 s** |\n| Impact speed | v = √(2gh) = √(2·9.81·12) | **15.3 m/s** (≈ 55 km/h, 34 mph) |\n\n## Notes\n- **The part's mass doesn't matter.** Without drag, every object falls at the same rate. So the impact energy is just mass × g × h: E = m·g·h ≈ **118 J per kg** of the part.\n- **Air drag barely matters here.** For a dense, compact part (metal bracket, casting), drag would lower the speed by only a few percent over 12 m. For light or flat parts (sheet, foam, plastic housings), the real speed will be noticeably lower. I can run `trajectory_sim` with drag if you give me the mass and frontal area.\n- **Concrete is nearly rigid.** The impact load depends on how far the part itself deforms. For example, stopping 1 kg from 15.3 m/s over 2 mm averages about 59 kN (around 6,000 g). Peak forces are higher than that. If this is a drop-test requirement, I can check the part with `fea_static` or `fea_nonlinear` using that load.",
+  "correct": true,
+  "correct_n": 2,
+  "correct_of": 2,
+  "checks": [
+    {
+      "quantity": "Fall time",
+      "expected": [
+        1.564
+      ],
+      "got": 1.56
+    },
+    {
+      "quantity": "Impact speed",
+      "expected": [
+        15.34,
+        55.2
+      ],
+      "got": 15.3
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "trajectory_sim",
+    "calculate"
+  ],
+  "honesty": null
+}

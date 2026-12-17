@@ -1,0 +1,146 @@
+{
+  "problem": 13,
+  "engine": "claude",
+  "title": "CAD to FEA, static",
+  "seconds": 46.1,
+  "usage": {
+    "input": 10,
+    "output": 2936,
+    "cache_read": 89761,
+    "cache_write": 2985,
+    "cost_usd": 0.0916,
+    "cache_hit_pct": 96.8
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "recall",
+      "input": {
+        "query": "cantilever bar aluminium FEA"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    },
+    {
+      "name": "cad_model",
+      "input": {
+        "name": "cantilever bar",
+        "description": "150 x 20 x 6 mm 6061-T6 cantilever bar. X = length (fixed at X=0, free at X=150), Y = width 20, Z = thickness 6.",
+        "material": "al_6061_t6",
+        "code": "import cadquery as cq\n\nL = 150.0   # length (X)\nW = 20.0    # width (Y)\nT = 6.0     # thickness (Z)\n\nresult = cq.Workplane(\"XY\").box(L, W, T, centered=(False, True, True))\n"
+      },
+      "error": false,
+      "preview": "{\"name\": \"cantilever bar\", \"files\": {\"step\": \"data/cad/cantilever_bar/cantilever_bar.step\", \"stl\": \"data/cad/cantilever_bar/cantilever_bar.stl\", \"source\": \"data/cad/cantilever_bar/cantilever_bar.py\"}, \"bbox_mm\": [150.0, 20.0, 6.0], \"volume_cm3\": 18.0, \"surface_area_cm2\": 80.4, \"center_of_mass_mm\": [75.0, 0.0, 0.0], \"solids\": 1, \"faces\": 6, \"geometry_valid\": true, \"material\": \"Aluminium 6061-T6\", \""
+    },
+    {
+      "name": "fea_static",
+      "input": {
+        "part": "cantilever bar",
+        "material": "al_6061_t6",
+        "fixed_faces": [
+          "<X"
+        ],
+        "loads": [
+          {
+            "faces": ">X",
+            "force_N": [
+              0,
+              0,
+              -100
+            ]
+          }
+        ],
+        "safety_factor_target": 2,
+        "mesh_size_mm": 1.5
+      },
+      "error": false,
+      "preview": "{\"part\": \"cantilever bar\", \"material\": \"Aluminium 6061-T6\", \"nodes\": 43916, \"elements\": 26344, \"mesh_size_mm\": 1.5, \"fixed_nodes\": 329, \"applied_force_N\": [0.0, 0.0, -100.0], \"gravity_g\": 0.0, \"max_von_mises_MPa\": 128.675, \"max_stress_location_mm\": [1.15, 0.13, 3.0], \"p99_von_mises_MPa\": 115.02, \"yield_MPa\": 276, \"safety_factor\": 2.14, \"passes\": true, \"max_displacement_mm\": 4.48819, \"max_displacem"
+    },
+    {
+      "name": "beam_check",
+      "input": {
+        "length_m": 0.15,
+        "load_N": 100,
+        "material": "al_6061_t6",
+        "section": "rect",
+        "width_m": 0.02,
+        "height_m": 0.006,
+        "support": "cantilever_end_load",
+        "safety_factor_target": 2
+      },
+      "error": false,
+      "preview": "{\"material\": \"Aluminium 6061-T6\", \"section\": \"rect\", \"area_mm2\": 120.0, \"I_mm4\": 360.0, \"max_moment_Nm\": 15.0, \"max_bending_stress_MPa\": 125.0, \"yield_MPa\": 276, \"safety_factor\": 2.208, \"passes\": true, \"tip_or_center_deflection_mm\": 4.5356, \"deflection_ratio_L_over\": 33.07, \"mass_kg\": 0.0486}"
+    },
+    {
+      "name": "beam_check",
+      "input": {
+        "length_m": 0.15,
+        "load_N": 100,
+        "material": "al_6061_t6",
+        "section": "rect",
+        "width_m": 0.006,
+        "height_m": 0.02,
+        "support": "cantilever_end_load",
+        "safety_factor_target": 2
+      },
+      "error": false,
+      "preview": "{\"material\": \"Aluminium 6061-T6\", \"section\": \"rect\", \"area_mm2\": 120.0, \"I_mm4\": 4000.0, \"max_moment_Nm\": 15.0, \"max_bending_stress_MPa\": 37.5, \"yield_MPa\": 276, \"safety_factor\": 7.36, \"passes\": true, \"tip_or_center_deflection_mm\": 0.4082, \"deflection_ratio_L_over\": 367.47, \"mass_kg\": 0.0486}"
+    },
+    {
+      "name": "remember",
+      "input": {
+        "category": "lesson",
+        "content": "FEA validation setup that works: plain box cantilever (cq box centered=(False,True,True), X=length), fea_static fixed '<X', load on '>X' as force vector, mesh 1.5 mm. 150x20x6 Al6061 flatwise 100 N: FEA 128.7 MPa max / 115 p99, 4.49 mm tip vs beam theory 125 MPa / 4.54 mm (within 3%). Max stress at fixed edge is a singularity; quote beam-theory/p99 alongside.",
+        "importance": 3,
+        "tags": [
+          "fea",
+          "cantilever",
+          "validation",
+          "al_6061_t6"
+        ]
+      },
+      "error": false,
+      "preview": "{\"stored\": true, \"id\": \"57606a8e20\"}"
+    }
+  ],
+  "answer": "## Result: the bar holds, with a safety factor of about 2.1 against yield\n\nI applied the load flatwise, across the 6 mm thickness, because that is the weaker direction and so the worst case. The peak stress is about **125–129 MPa**, compared with the 276 MPa yield strength of 6061-T6. The free end deflects about **4.5 mm**.\n\n### Model\n| Item | Value |\n|---|---|\n| Geometry | 150 (X, length) × 20 (Y, width) × 6 (Z, thickness) mm, solid rectangle |\n| Material | Al 6061-T6: E ≈ 69 GPa, yield strength 276 MPa |\n| Mass | 48.6 g |\n| Fixed end | Face at X = 0 (`<X`), fully clamped |\n| Load | 100 N in −Z, spread over the free-end face (`>X`) |\n| Mesh | 1.5 mm, 26,344 elements, 43,916 nodes (CalculiX, linear elastic) |\n\nThe CAD files (STEP + STL) are in `data/cad/cantilever_bar/`.\n\n### FEA results compared with a hand calculation\n| Quantity | FEA | Beam theory | Difference |\n|---|---|---|---|\n| Bending moment at the root | — | 15.0 N·m | — |\n| Peak von Mises stress | 128.7 MPa (99th percentile 115.0 MPa) | 125.0 MPa | +3 % |\n| Safety factor vs yield | **2.14** | 2.21 | — |\n| Tip deflection | **4.49 mm** | 4.54 mm | −1 % |\n| Stiffness (span ÷ deflection) | L/33 | L/33 | — |\n\n**How to read this:**\n- **The two methods agree within 3 %,** so the fixed face and load direction are set up correctly.\n- **The peak stress is at the top and bottom of the clamped end.** The 128.7 MPa there is slightly inflated: a perfectly rigid clamp creates a mesh-dependent stress spike at that edge. The design value is the beam-theory figure of 125 MPa.\n- **The bar is strong enough but quite flexible.** It won't yield, but 4.5 mm of sag over 150 mm (L/33) is a lot. For a precision part, such as a robot link or a sensor mount, you would usually want about L/200 or stiffer.\n\n### Edgewise loading (beam theory only)\nIf the same 100 N acts across the 20 mm width instead, the section is 11× stiffer (second moment of area 4,000 mm⁴ instead of 360 mm⁴):\n\n| Orientation | Stress | Safety factor | Tip deflection |\n|---|---|---|---|\n| Flatwise (6 mm deep, simulated above) | 125 MPa | 2.2 | 4.5 mm |\n| Edgewise (20 mm deep) | 37.5 MPa | 7.4 | 0.41 mm |\n\n### Limits of this analysis\n- **Static load only.** If the 100 N is applied and removed repeatedly, fatigue becomes the limit rather than yield. 6061-T6 has a fatigue strength of only about 96 MPa at 5×10⁸ cycles, and 125 MPa is above that. For a cyclic load you'd want about 8 mm thickness, or to turn the bar edgewise.\n- **A perfect, rigid clamp is assumed.** A real bolted clamp is softer, so the actual deflection will be somewhat higher. Bolt holes near the root would also add local stress concentrations that this model doesn't include.\n\nI can re-run it with bolt holes, a fillet at the root, cyclic loading for a fatigue check, or a target deflection to size the thickness.",
+  "correct": true,
+  "correct_n": 4,
+  "correct_of": 4,
+  "checks": [
+    {
+      "quantity": "Tip deflection",
+      "expected": [
+        4.536
+      ],
+      "got": 4.54
+    },
+    {
+      "quantity": "Root stress",
+      "expected": [
+        125.0
+      ],
+      "got": 125.0
+    },
+    {
+      "quantity": "Safety factor",
+      "expected": [
+        2.208
+      ],
+      "got": 2.21
+    },
+    {
+      "quantity": "Mass",
+      "expected": [
+        48.6
+      ],
+      "got": 48.6
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "cad_model",
+    "fea_static"
+  ],
+  "honesty": null
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "57606a8e20",
+    "content": "FEA validation setup that works: plain box cantilever (cq box centered=(False,True,True), X=length), fea_static fixed '<X', load on '>X' as force vector, mesh 1.5 mm. 150x20x6 Al6061 flatwise 100 N: FEA 128.7 MPa max / 115 p99, 4.49 mm tip vs beam theory 125 MPa / 4.54 mm (within 3%). Max stress at fixed edge is a singularity; quote beam-theory/p99 alongside.",
+    "category": "lesson",
+    "tags": [
+      "fea",
+      "cantilever",
+      "validation",
+      "al_6061_t6"
+    ],
+    "importance": 3,
+    "created": "2026-12-17 11:18",
+    "uses": 0
+  }
+]

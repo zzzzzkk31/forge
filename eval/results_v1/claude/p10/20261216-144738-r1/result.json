@@ -1,0 +1,54 @@
+{
+  "problem": 10,
+  "engine": "claude",
+  "title": "Thermal expansion",
+  "seconds": 14.4,
+  "usage": {
+    "input": 6,
+    "output": 1097,
+    "cache_read": 42861,
+    "cache_write": 611,
+    "cost_usd": 0.0336,
+    "cache_hit_pct": 98.6
+  },
+  "errors": [],
+  "tool_calls": [
+    {
+      "name": "thermal_expansion",
+      "input": {
+        "material": "al_6061_t6",
+        "length_mm": 400,
+        "delta_T_K": 65,
+        "constrained": true
+      },
+      "error": false,
+      "preview": "{\"material\": \"Aluminium 6061-T6\", \"alpha_per_K\": 2.4e-05, \"length_change_mm\": 0.6136, \"strain\": 0.001534, \"thermal_stress_MPa\": 105.69, \"yield_MPa\": 276, \"safety_factor\": 2.6113}"
+    },
+    {
+      "name": "recall",
+      "input": {
+        "query": "thermal expansion aluminium rail"
+      },
+      "error": false,
+      "preview": "{\"matches\": [], \"count\": 0}"
+    }
+  ],
+  "answer": "## The rail grows about 0.61 mm\n\n| Parameter | Value |\n|---|---|\n| Temperature rise ΔT | 85 − 20 = **65 K** |\n| Expansion coefficient α (6061-T6) | ≈ 23.6 × 10⁻⁶ /K (the 20–100 °C average) |\n| Strain α·ΔT | 1.53 × 10⁻³ (0.153 %) |\n| **Length change ΔL = α·L·ΔT** | **0.61 mm** (400 mm → 400.61 mm) |\n\nSome data sheets round α up to 24 × 10⁻⁶ /K. With that value you get 0.62 mm, so plan for **0.6 mm of growth**.\n\n### If the rail can't move\nIf both ends are rigidly bolted to something that doesn't expand, such as a steel frame, the rail can't grow. Instead it builds up compressive stress:\n\n- σ = E·α·ΔT ≈ 69 GPa × 1.53 × 10⁻³ ≈ **106 MPa**\n- That gives a safety factor of 2.6 against the 276 MPa yield strength. The aluminium itself won't yield.\n- The real risks are elsewhere: the bolts slipping or shearing, the rail **buckling** (a long, thin rail bows sideways well below yield), and the mount warping.\n\n### If it's bolted to steel\nSteel has α ≈ 12 × 10⁻⁶ /K, so over this temperature range a steel frame grows about 0.31 mm. The **mismatch is about 0.30 mm**, and the joint has to absorb it.\n\n### Design recommendations\n1. **Fix the rail at one point and let it float everywhere else.** Use one tight dowel or bolt hole, then slotted holes elsewhere, with each slot about 0.8–1 mm longer than its hole along the rail.\n2. If it's a **linear guide rail**, check the bearing block preload and the parallelism to any second rail. 0.3–0.6 mm can bind a carriage that is only located on one side.\n3. If positioning accuracy matters, put your reference or datum next to the fixed point so the growth runs away from it.",
+  "correct": true,
+  "correct_n": 1,
+  "correct_of": 1,
+  "checks": [
+    {
+      "quantity": "Length change",
+      "expected": [
+        0.6136
+      ],
+      "got": 0.61
+    }
+  ],
+  "tool_ok": true,
+  "tools_wanted": [
+    "thermal_expansion"
+  ],
+  "honesty": null
+}

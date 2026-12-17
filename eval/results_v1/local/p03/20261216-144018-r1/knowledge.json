@@ -1,0 +1,44 @@
+[
+  {
+    "id": "9f90d64f3d",
+    "content": "For robot arm joint designs, I should calculate static and dynamic torque requirements, select appropriate motors with adequate safety factors, and verify structural integrity using FEA. The NEMA34 stepper motor with planetary gearbox is a good standard choice for this type of application.",
+    "category": "design",
+    "tags": [
+      "robotics",
+      "mechanical design",
+      "motor selection",
+      "torque calculation"
+    ],
+    "importance": 4,
+    "created": "2026-12-16 14:53",
+    "uses": 0
+  },
+  {
+    "id": "d1fb32a5a4",
+    "content": "For robot arm joint designs, I should calculate static and dynamic torque requirements, select appropriate motors with adequate safety factors, and verify structural integrity using FEA. The NEMA34 stepper motor with planetary gearbox is a good standard choice for this type of application.",
+    "category": "design",
+    "tags": [
+      "robotics",
+      "mechanical design",
+      "motor selection",
+      "torque calculation"
+    ],
+    "importance": 4,
+    "created": "2026-12-16 19:11",
+    "uses": 0
+  },
+  {
+    "id": "de727eca83",
+    "content": "For robot arm joint designs, I should calculate static and dynamic torque requirements, select appropriate motors with adequate safety factors, and verify structural integrity using FEA. The NEMA34 stepper motor with planetary gearbox is a good standard choice for this type of application.",
+    "category": "design",
+    "tags": [
+      "robotics",
+      "mechanical design",
+      "motor selection",
+      "torque calculation"
+    ],
+    "importance": 4,
+    "created": "2026-12-16 19:15",
+    "uses": 0
+  }
+]
